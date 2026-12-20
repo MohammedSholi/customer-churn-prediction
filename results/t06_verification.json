@@ -1,0 +1,19 @@
+{
+  "oof_rows_per_model": 2511,
+  "models_including_dummy": [
+    "Dummy",
+    "KNN",
+    "GaussianNB",
+    "DecisionTree",
+    "RandomForest",
+    "LogisticRegression"
+  ],
+  "saved_folds": 5,
+  "holdout_rows": 639,
+  "selected_model": "KNN",
+  "selected_threshold": 0.23,
+  "reloaded_predictions_identical": true,
+  "reloaded_probability_scores_identical": true,
+  "holdout_used_for_selection": false,
+  "cost_formula_verified": true
+}

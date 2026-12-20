@@ -159,4 +159,66 @@ Transformed-column selection frequency:
 - LogisticRegression's requested C grid is retained; Scikit-learn 1.10 may emit a deprecation warning for C.
 
 T05 outputs are saved under `results/t05_*`. T06 can reconstruct unfitted tuned pipelines from `results/t05_best_params.json` using `build_tuned_pipelines()`.
+
 <!-- T05-SECTION-END -->
+
+## T06 — Final Model Evaluation and Threshold Analysis
+
+### Objective
+
+Evaluate the selected KNN model on the holdout test set, compare the default classification threshold with the threshold selected from out-of-fold validation predictions, and freeze the final model configuration.
+
+### Final model
+
+- Classifier: K-Nearest Neighbors
+- `n_neighbors=3`
+- `weights="distance"`
+- Positive class: `1` (Churn)
+- Decision threshold selected from OOF validation: `0.23`
+
+The pipeline includes median imputation for numerical variables, most-frequent imputation and one-hot encoding for categorical variables, and feature scaling.
+
+### Threshold selection
+
+The threshold was selected using OOF validation predictions under an illustrative cost model:
+
+- False positive cost: 1
+- False negative cost: 5
+
+The selected threshold was `0.23`. It was frozen before evaluating the holdout set.
+
+### Holdout evaluation
+
+| Metric | Default 0.50 | OOF-selected 0.23 |
+|---|---:|---:|
+| Accuracy | 0.9593 | 0.9468 |
+| Precision | 0.9140 | 0.7851 |
+| Recall | 0.8252 | 0.9223 |
+| F1-score | 0.8673 | 0.8482 |
+| ROC-AUC | 0.9537 | 0.9537 |
+| TN | 528 | 510 |
+| FP | 8 | 26 |
+| FN | 18 | 8 |
+| TP | 85 | 95 |
+| Specificity | 0.9851 | 0.9515 |
+| Total error cost | 98 | 66 |
+
+### Interpretation
+
+The threshold of `0.23` identifies 10 additional churn cases compared with the default threshold, reducing false negatives from 18 to 8. It also increases false positives from 8 to 26.
+
+Under the specified hypothetical cost model, total holdout error cost decreases from 98 to 66, a reduction of approximately 32.7%.
+
+The default threshold produces higher accuracy, precision, and F1-score. The lower threshold produces higher recall and lower cost under the chosen assumptions. ROC-AUC remains unchanged because threshold adjustment changes predicted class labels, not the underlying model scores.
+
+### Verification and limitations
+
+- The threshold was selected using OOF validation predictions, not holdout labels.
+- The holdout set was used for final evaluation only.
+- Error costs are illustrative and should be replaced with business-informed estimates when available.
+- `predict_proba` scores are uncalibrated model scores and should not be interpreted as reliable real-world churn probabilities.
+- Results represent one holdout split and should be validated on additional data.
+
+### Artifacts
+
+T06 outputs use the `t06_` prefix in the `results/` directory, including holdout comparisons, threshold search, validation and holdout plots, fold scores, configuration, verification, and the final fitted pipeline.

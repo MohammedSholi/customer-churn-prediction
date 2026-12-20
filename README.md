@@ -292,3 +292,42 @@ records remain untouched; no final technical report is created.
 
 T05 outputs are saved under `results/t05_*`. T06 can reconstruct unfitted tuned pipelines from `results/t05_best_params.json` using `build_tuned_pipelines()`.
 <!-- T05-SECTION-END -->
+
+
+<!-- T06-SECTION-START -->
+### T06 — Final Model Evaluation
+
+T06 evaluates the selected K-Nearest Neighbors (KNN) pipeline on the untouched holdout test set and compares the default decision threshold with the threshold selected using out-of-fold (OOF) validation predictions.
+
+**Final model configuration**
+- Classifier: KNN
+- Hyperparameters: `n_neighbors=3`, `weights="distance"`
+- Features: 10 selected input variables
+- Preprocessing: median numeric imputation, most-frequent categorical imputation, one-hot encoding, and feature scaling
+- Default threshold: `0.50`
+- OOF cost-selected threshold: `0.23`
+
+**Holdout results**
+
+| Metric | Threshold 0.50 | Threshold 0.23 |
+|---|---:|---:|
+| Accuracy | 0.9593 | 0.9468 |
+| Precision | 0.9140 | 0.7851 |
+| Recall | 0.8252 | 0.9223 |
+| F1-score | 0.8673 | 0.8482 |
+| ROC-AUC | 0.9537 | 0.9537 |
+| False negatives | 18 | 8 |
+| False positives | 8 | 26 |
+| Error cost | 98 | 66 |
+
+The threshold of `0.23` reduces holdout error cost by approximately **32.7%** under the illustrative cost assumptions (false positive = 1, false negative = 5). It catches more churners, with lower precision and a modest reduction in F1-score.
+
+The threshold was selected using OOF validation predictions before holdout evaluation. The holdout set was not used to select the threshold.
+
+**Limitations**
+- Error costs are hypothetical relative units, not measured business costs.
+- KNN prediction scores are uncalibrated and should not be interpreted as reliable real-world churn probabilities.
+- Results are based on one holdout split; further validation on new data is recommended.
+
+T06 artifacts are saved under `results/` with the `t06_` prefix.
+<!-- T06-SECTION-END -->
