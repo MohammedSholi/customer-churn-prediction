@@ -287,3 +287,29 @@ T06 outputs use the `t06_` prefix in the `results/` directory, including holdout
 - `results/t07_failure_analysis.json`
 - `results/t07_verification.json`
 <!-- T07-SECTION-END -->
+
+## T08 — Application and missing T06 artifact investigation
+
+- Implemented `app/app.py`: ten original int64 inputs, documented category controls and units, validation, form-only prediction, retention actions, score/threshold display, and historical model/robustness information. No model fitting or source dataset access occurs in the application.
+- Frozen settings: KNN, n_neighbors=3, weights=distance, existing fitted scaled preprocessing, positive class 1, inclusive score >= 0.23; illustrative FP=1 and FN=5 costs unchanged.
+- Root cause: `results/t06_final_pipeline.joblib` was never committed on any fetched branch. No repository/global ignore rule applies. No copy was found in the available Desktop or Downloads files. No ignore-rule change was necessary.
+- Explicitly authorized recreation, not recovery: `src/restore_t06_model.py` reconstructs the exact T06 training procedure using the saved fixed 2,511 training rows and classifier settings. No holdout rows were fitted; no tuning, model selection, threshold search or robustness-based adjustment was performed. The binary is now included for both team members.
+- Recreation did not reproduce all historical results. At threshold 0.23:
+
+| Measure | Historical T06 | Recreated artifact |
+| --- | ---: | ---: |
+| Accuracy | 0.946792 | 0.946792 |
+| Precision | 0.785124 | 0.759398 |
+| Recall | 0.922330 | 0.980583 |
+| F1 | 0.848214 | 0.855932 |
+| ROC-AUC | 0.953702 | 0.981235 |
+| FP | 26 | 32 |
+| FN | 8 | 2 |
+| Illustrative error cost | 66 | 42 |
+
+- Among 2,511 saved T05 tuned OOF scores, 26 differ beyond rtol=atol=1e-12 (maximum absolute difference 0.333333). All discrepant rows have tied third/fourth neighbor distances. This indicates tie sensitivity but does not establish the cause of every final-model discrepancy. Python differs (original 3.13.3, recreation 3.14.11); pinned NumPy/pandas/Scikit-learn/joblib versions match.
+- Thirteen of 108 saved T07 clean example decisions differ; examples can repeat customers. Original T06 full per-customer score files and original fitted binary are absent, so exact historical identity cannot be established. Existing T01–T07 experimental outputs/configuration were not modified.
+- `results/t08_artifact_verification.json` records the recreated artifact hash, comparisons, exact discrepancies and provenance. Original parity is unresolved; the app prominently discloses recreation and separates historical metrics from performance of this binary. No settings were changed to force agreement.
+- Actual browser verification: started with `python -m streamlit run app/app.py`; observed understandable missing-artifact error before recreation; verified ten fields, incomplete-form rejection, a valid synthetic submission and repeated identical result (0.0000% churn score, non-churn, threshold 0.23).
+- Built-in Streamlit AppTest/direct checks: three synthetic inputs matched the included pipeline exactly, including both output classes and both tariff categories; seven missing/negative/fractional/nonfinite/invalid-category values rejected. Fitted training arrays, scaler means and binary hash remained unchanged. No separate testing framework was added.
+- Saved application checks in `results/t08_app_verification.json`. README documents startup, input definitions, artifact locations, reproducible handover, score interpretation and limitations. Remaining limitations: unresolved original-artifact parity, uncalibrated scores, dataset definitions/timing/identity limitations and sensitivity to changed behavior/input quality. No final technical report or comprehensive audit was started.

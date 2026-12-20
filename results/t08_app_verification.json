@@ -1,0 +1,75 @@
+{
+  "synthetic_examples": [
+    {
+      "input": {
+        "Call  Failure": 0,
+        "Complains": 0,
+        "Subscription  Length": 30,
+        "Charge  Amount": 2,
+        "Seconds of Use": 3000,
+        "Frequency of use": 50,
+        "Frequency of SMS": 20,
+        "Distinct Called Numbers": 20,
+        "Tariff Plan": 1,
+        "Age": 30
+      },
+      "direct_score": 0.0,
+      "ui_score": "0.0000%",
+      "predicted_churn": false
+    },
+    {
+      "input": {
+        "Call  Failure": 0,
+        "Complains": 1,
+        "Subscription  Length": 30,
+        "Charge  Amount": 2,
+        "Seconds of Use": 0,
+        "Frequency of use": 0,
+        "Frequency of SMS": 0,
+        "Distinct Called Numbers": 0,
+        "Tariff Plan": 1,
+        "Age": 30
+      },
+      "direct_score": 1.0,
+      "ui_score": "100.0000%",
+      "predicted_churn": true
+    },
+    {
+      "input": {
+        "Call  Failure": 0,
+        "Complains": 0,
+        "Subscription  Length": 30,
+        "Charge  Amount": 10,
+        "Seconds of Use": 10000,
+        "Frequency of use": 150,
+        "Frequency of SMS": 20,
+        "Distinct Called Numbers": 20,
+        "Tariff Plan": 2,
+        "Age": 30
+      },
+      "direct_score": 0.0,
+      "ui_score": "0.0000%",
+      "predicted_churn": false
+    }
+  ],
+  "ten_fields_verified": true,
+  "incomplete_form_verified": true,
+  "invalid_values_rejected": 7,
+  "ui_score_matches_direct_pipeline": true,
+  "threshold": 0.23,
+  "manual_browser_checks": [
+    "missing artifact message",
+    "all ten fields visible",
+    "incomplete form rejected",
+    "valid synthetic form submitted",
+    "non-churn score 0.0000% and threshold 0.23",
+    "same form submitted twice with identical output"
+  ],
+  "built_in_streamlit_apptest_used": true,
+  "no_model_fit_in_app": true,
+  "fitted_training_arrays_scaler_and_artifact_unchanged": true,
+  "limitation": "App matches recreated artifact; original T06 parity failed and is prominently disclosed.",
+  "inclusive_threshold_boundary_checked": true,
+  "unexpected_names_and_dtypes_rejected": true,
+  "startup_from_different_working_directory": true
+}

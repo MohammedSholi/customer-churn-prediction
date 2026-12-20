@@ -396,3 +396,97 @@ T06 artifacts are saved under `results/` with the `t06_` prefix.
 - `results/t07_failure_analysis.json`
 - `results/t07_verification.json`
 <!-- T07-SECTION-END -->
+
+## T08 — Streamlit decision-support application
+
+From the repository root on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m streamlit run app/app.py
+```
+
+Create `.venv` first with `python -m venv .venv` if needed. Alternatively run
+`.venv\Scripts\python.exe -m streamlit run app/app.py` without activation.
+Open the local URL printed by Streamlit. Paths resolve relative to `app/app.py`,
+so launching with an absolute script path from another directory also works.
+
+The app uses these repository artifacts, now including the fitted binary:
+
+- `results/t06_final_pipeline.joblib`.
+- `results/t06_model_config.json` and `results/t06_frozen_decisions.json`.
+- `results/t08_artifact_verification.json` (recreation provenance/discrepancies).
+- `results/t06_holdout_comparison.csv` and `results/t07_robustness_metrics.csv`
+  for historical information only; prediction never reads the source dataset.
+
+Use the pinned NumPy, pandas, Scikit-learn and joblib versions; incompatible
+versions or model/schema mismatches produce an understandable startup error.
+The recreated binary was produced using Python 3.14.11, while the original T06
+configuration records Python 3.13.3. Original configuration/results are preserved.
+Only load the repository's trusted model artifact.
+
+Enter all ten original retained inputs: call failures, complaints, subscription
+months, charge code, call seconds, call count, SMS count, distinct called
+numbers, tariff plan and the source age value. Counts and numeric inputs must
+be nonnegative whole numbers. Category controls map the documented codes to
+labels. Charge codes 0–9 are documented; source code 10 is allowed with its
+meaning explicitly marked undocumented. Age units are not documented. No
+undocumented upper domain limits are invented; browser number controls still
+have technical integer representation limits. Excluded variables and Churn
+are never requested.
+
+Select **Predict Customer Churn** to predict. Raw int64 inputs, in exact source
+column order, go directly into the saved fitted pipeline. No app code fits a
+model or duplicates preprocessing. The frozen settings remain KNN with three
+neighbors, distance voting, and a churn-positive decision when
+`predict_proba(...)[class 1] >= 0.23`. The app shows the score, threshold and the
+specified retention recommendation. Scores are uncalibrated model estimates,
+not reliable real-world probabilities or guaranteed outcomes. Historical and
+synthetic stress-test results do not guarantee unseen-customer performance.
+
+### Missing-artifact investigation and unresolved consistency limitation
+
+The original fitted T06 binary was absent from local files and every fetched
+Git branch/history. No `.gitignore`, repository exclusion or global exclusion
+rule blocks the path: it was omitted from the commits. No ignore-rule change
+was necessary. The recreated binary is explicitly tracked so both team members
+receive it after pulling; normal app startup requires no training or dataset.
+
+With explicit authorization, the pipeline was **recreated, not recovered**, from
+the exact saved T06 procedure: the fixed 2,511 training rows, T01 scaled
+preprocessing, saved KNN parameters and unchanged threshold/cost assumptions.
+No holdout rows were used for fitting, no tuning/model selection was repeated,
+and the app itself never retrains. `src/restore_t06_model.py` documents the
+one-time recreation and checks; it refuses to overwrite an existing artifact.
+It is not a normal application startup step. Its parity checks read holdout
+rows only after fitting and do not change any decisions.
+
+**The recreated pipeline does not fully reproduce the historical outputs.**
+At threshold 0.23, original T06 reported FP=26, FN=8, ROC-AUC=0.953702 and
+illustrative cost=66; recreation gives FP=32, FN=2, ROC-AUC=0.981235 and cost=42.
+Both have accuracy 0.946792, which alone would conceal these discrepancies.
+Among 2,511 saved T05 tuned OOF scores, 26 differ beyond tolerance 1e-12;
+these rows have third/fourth-neighbor distance ties. This is evidence of
+boundary sensitivity, not proof that all final-model differences have the same
+cause. Also, 13 of 108 saved T07 clean example decisions differ (examples can
+repeat a customer across scenarios). The original full T06 score vector was
+not committed, so exact original score parity cannot be established.
+
+`results/t08_artifact_verification.json` retains all compared values and
+mismatches; prior experimental results are unchanged. The application displays
+this limitation prominently and labels T06/T07 values as historical. Predictions
+match the included recreated artifact, but equivalence to Suad's original T06
+pipeline remains unresolved. Recovery of that original file is still needed to
+establish exact historical parity. Do not present recreation as a successful
+reproduction or use its holdout results for further selection.
+
+### Application verification
+
+Actual browser checks covered startup, the missing-artifact error, all ten
+fields, incomplete-input rejection, a valid synthetic submission and repeat
+prediction consistency. Built-in Streamlit AppTest and direct calls compare
+three synthetic examples against the included binary and reject missing,
+negative, fractional, infinite and invalid categorical inputs. Details are
+saved in `results/t08_app_verification.json`. No separate testing framework,
+cloud deployment or final technical report is introduced.
