@@ -49,3 +49,22 @@ Fit warnings captured: 0. All six estimators completed all folds without fit war
 
 - Verification passed: 30 fold fits, reproducible and identical folds, group separation, fold-local imputation/encoding/scaling statistics, saved prediction-to-metric agreement, unchanged unfitted pipeline templates, no holdout predictions.
 - Limitations: untuned defaults, approximate stratification under group constraints, correlated folds, unknown customer IDs and operational timestamps. GaussianNB assumptions may be unsuitable for encoded/count inputs. No final model or threshold selected; no tasks beyond T02 implemented.
+
+## T03 — KNN from scratch
+
+- NumPy-only scratch classifier: store arrays, direct Euclidean distance, stable full sort, uniform majority vote; vote ties choose smallest label; distance ties preserve training order.
+- Manual example: distances [0,1,2,3,4,5], nearest labels [0,1,1,1,0], votes 3 versus 2; prediction 1 for both implementations. Vote-tie and distance-tie rule checks passed.
+- Reused exact saved T02 five-fold StratifiedGroupKFold indices and groups; K=5, Euclidean distance, uniform voting. Both implementations receive identical arrays from T01 scaled preprocessing fitted only on fold training rows.
+- Only the 2,511 saved training rows are loaded via CSV skiprows; holdout records are never materialized, fitted, predicted or evaluated.
+- 2511 predictions; 2503 matches; 8 mismatches; agreement 99.681402%.
+- All disagreements were investigated: exact equal-distance boundary. For example, dataset row 782 in fold 2: scratch labels [1, 0, 1, 0, 1] predict 1; library labels [1, 0, 0, 1, 0] predict 0. Different neighbor choices share boundary distance 0.2654875567632595. With binary K=5 there is no tied class vote; this is a neighbor-selection ambiguity, not an arithmetic error.
+
+| Implementation | Pooled accuracy | Pooled F1 | Fold accuracy mean ± SD | Fold F1 mean ± SD |
+| --- | --- | --- | --- | --- |
+| scratch | 0.937873 | 0.794195 | 0.937871 ± 0.018674 | 0.795173 ± 0.057182 |
+| library | 0.939466 | 0.800525 | 0.939468 ± 0.016819 | 0.801752 ± 0.048383 |
+
+- Outputs: results/t03_fold_comparison.csv, t03_validation_predictions.csv, t03_metric_comparison.csv, t03_agreement.json and t03_mismatch_details.json.
+- Verification passed: complete notebook execution; manual arithmetic and deterministic rules; saved-fold membership and group separation; training-only scaler/imputer statistics; saved-result consistency; all mismatches accounted for.
+- Environment: Python 3.14.11, NumPy 2.5.5, pandas 3.1.2, Scikit-learn 1.10.0.
+- Limitations: full distance calculation and sort per query; no fast neighbor index, probability estimates or internal imputation. Equal-distance ordering can differ from library ordering; results apply only to these folds. No tuning, controlled scaling, model selection or tasks beyond T03.

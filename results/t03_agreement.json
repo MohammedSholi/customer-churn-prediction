@@ -1,0 +1,11 @@
+{
+  "predictions": 2511,
+  "matching": 2503,
+  "mismatching": 8,
+  "agreement_percent": 99.68140183193947,
+  "k": 5,
+  "distance": "euclidean",
+  "weights": "uniform",
+  "folds_source": "results/t02_cv_folds.json",
+  "preprocessing": "T01 scaled, fit only on fold training rows"
+}

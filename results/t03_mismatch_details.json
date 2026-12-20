@@ -1,0 +1,402 @@
+[
+  {
+    "fold": 2,
+    "dataset_row": 782,
+    "reason": "exact equal-distance boundary",
+    "scratch_prediction": 1,
+    "library_prediction": 0,
+    "boundary_distance": 0.2654875567632595,
+    "scratch_neighbor_dataset_rows": [
+      781,
+      1282,
+      231,
+      1182,
+      431
+    ],
+    "library_neighbor_dataset_rows": [
+      781,
+      1282,
+      1182,
+      231,
+      1832
+    ],
+    "scratch_distances": [
+      0.15174473491791787,
+      0.17437893691412054,
+      0.17437893691412057,
+      0.17437893691412057,
+      0.2654875567632595
+    ],
+    "library_distances": [
+      0.15174473491791787,
+      0.17437893691412054,
+      0.17437893691412057,
+      0.17437893691412057,
+      0.2654875567632595
+    ],
+    "scratch_labels": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "library_labels": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "fold": 2,
+    "dataset_row": 1701,
+    "reason": "exact equal-distance boundary",
+    "scratch_prediction": 1,
+    "library_prediction": 0,
+    "boundary_distance": 0.14085709142474032,
+    "scratch_neighbor_dataset_rows": [
+      1418,
+      1918,
+      516,
+      401,
+      918
+    ],
+    "library_neighbor_dataset_rows": [
+      1418,
+      1918,
+      516,
+      1567,
+      401
+    ],
+    "scratch_distances": [
+      0.12393230011938382,
+      0.1359421320688543,
+      0.13695405810838746,
+      0.14085709142474032,
+      0.14085709142474032
+    ],
+    "library_distances": [
+      0.12393230011938382,
+      0.1359421320688543,
+      0.13695405810838746,
+      0.14085709142474032,
+      0.14085709142474032
+    ],
+    "scratch_labels": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "library_labels": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fold": 3,
+    "dataset_row": 1451,
+    "reason": "exact equal-distance boundary",
+    "scratch_prediction": 0,
+    "library_prediction": 1,
+    "boundary_distance": 0.11644232572322734,
+    "scratch_neighbor_dataset_rows": [
+      218,
+      301,
+      1168,
+      1251,
+      1467
+    ],
+    "library_neighbor_dataset_rows": [
+      1467,
+      1678,
+      1168,
+      301,
+      218
+    ],
+    "scratch_distances": [
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734
+    ],
+    "library_distances": [
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734
+    ],
+    "scratch_labels": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "library_labels": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "fold": 3,
+    "dataset_row": 1578,
+    "reason": "exact equal-distance boundary",
+    "scratch_prediction": 0,
+    "library_prediction": 1,
+    "boundary_distance": 0.11644232572322734,
+    "scratch_neighbor_dataset_rows": [
+      218,
+      301,
+      1168,
+      1251,
+      1467
+    ],
+    "library_neighbor_dataset_rows": [
+      1467,
+      1678,
+      1168,
+      301,
+      218
+    ],
+    "scratch_distances": [
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734
+    ],
+    "library_distances": [
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734
+    ],
+    "scratch_labels": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "library_labels": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "fold": 3,
+    "dataset_row": 1668,
+    "reason": "exact equal-distance boundary",
+    "scratch_prediction": 0,
+    "library_prediction": 1,
+    "boundary_distance": 0.11644232572322734,
+    "scratch_neighbor_dataset_rows": [
+      218,
+      301,
+      1168,
+      1251,
+      1467
+    ],
+    "library_neighbor_dataset_rows": [
+      1467,
+      1678,
+      1168,
+      301,
+      218
+    ],
+    "scratch_distances": [
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734
+    ],
+    "library_distances": [
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734
+    ],
+    "scratch_labels": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "library_labels": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "fold": 3,
+    "dataset_row": 1966,
+    "reason": "exact equal-distance boundary",
+    "scratch_prediction": 0,
+    "library_prediction": 1,
+    "boundary_distance": 0.11644232572322734,
+    "scratch_neighbor_dataset_rows": [
+      218,
+      301,
+      1168,
+      1251,
+      1467
+    ],
+    "library_neighbor_dataset_rows": [
+      1467,
+      1678,
+      1168,
+      301,
+      218
+    ],
+    "scratch_distances": [
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734
+    ],
+    "library_distances": [
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734
+    ],
+    "scratch_labels": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "library_labels": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "fold": 3,
+    "dataset_row": 1968,
+    "reason": "exact equal-distance boundary",
+    "scratch_prediction": 0,
+    "library_prediction": 1,
+    "boundary_distance": 0.11644232572322734,
+    "scratch_neighbor_dataset_rows": [
+      218,
+      301,
+      1168,
+      1251,
+      1467
+    ],
+    "library_neighbor_dataset_rows": [
+      1467,
+      1678,
+      1168,
+      301,
+      218
+    ],
+    "scratch_distances": [
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734
+    ],
+    "library_distances": [
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734
+    ],
+    "scratch_labels": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "library_labels": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "fold": 3,
+    "dataset_row": 2868,
+    "reason": "exact equal-distance boundary",
+    "scratch_prediction": 0,
+    "library_prediction": 1,
+    "boundary_distance": 0.11644232572322734,
+    "scratch_neighbor_dataset_rows": [
+      218,
+      301,
+      1168,
+      1251,
+      1467
+    ],
+    "library_neighbor_dataset_rows": [
+      1467,
+      1678,
+      1168,
+      301,
+      218
+    ],
+    "scratch_distances": [
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734
+    ],
+    "library_distances": [
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734,
+      0.11644232572322734
+    ],
+    "scratch_labels": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "library_labels": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ]
+  }
+]

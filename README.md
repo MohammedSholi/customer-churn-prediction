@@ -120,3 +120,33 @@ No hyperparameters or thresholds are searched, no final model is selected,
 and the 639-row holdout is never fitted, predicted or evaluated. The existing
 T01 loader performs only its saved-split integrity checks before training rows
 are isolated. T01 source files and holdout definition remain unchanged.
+
+## Reproduce T03
+
+Open `notebooks/03_knn_from_scratch.ipynb` in the existing Python environment
+and choose **Run All**, from the repository root or `notebooks/`. No additional
+dependencies or downloads are needed.
+
+`src/knn_scratch.py` implements `KNNClassifierScratch(k=5)` using only NumPy.
+It stores training arrays, computes Euclidean distances, sorts neighbors and
+uses uniform majority voting. Equal distances preserve training order; equal
+class votes choose the smallest label. The notebook includes a worked manual
+example and direct checks of both tie rules.
+
+The comparison reuses the exact T02 saved folds and group IDs and T01 scaled
+preprocessing. Each fold's preprocessor is fitted only on its training rows;
+both implementations receive identical transformed arrays. The CSV loader
+skips all nontraining records, including holdout features and labels.
+
+Results are saved in `results/t03_fold_comparison.csv`,
+`t03_validation_predictions.csv`, `t03_metric_comparison.csv`,
+`t03_agreement.json` and `t03_mismatch_details.json`. The last file records every
+disagreement's neighbor rows, labels and distances. Actual verification gave
+2,503 matching predictions out of 2,511 (99.6814%); all eight mismatches came
+from exact ties at the fifth-neighbor boundary. The stable scratch ordering
+and Scikit-learn's automatic neighbor search can choose different tied rows.
+See `docs/experiment_log.md` for pooled and fold-level accuracy/F1 results.
+
+This simple implementation fully sorts distances for every query, has no
+probability output and expects finite, already-preprocessed numerical features.
+No tuning, controlled scaling experiments or holdout evaluation are performed.
