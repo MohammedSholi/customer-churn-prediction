@@ -1,0 +1,61 @@
+{
+  "canonical_model_sha256": "3da7e2370e571ad81e45222d977c8c01144b42a4735674cfe0db7ca60de0b60b",
+  "same_configuration_across_t06_t07_t08": true,
+  "t06_reference_rows_verified": 639,
+  "t07_reference_rows_verified": 7668,
+  "t08_clean_raw_input_predictions_verified": 639,
+  "synthetic_ui_examples": [
+    {
+      "p_churn": 0.0,
+      "displayed_score": "0.0000%",
+      "y_pred": 0
+    },
+    {
+      "p_churn": 1.0,
+      "displayed_score": "100.0000%",
+      "y_pred": 1
+    },
+    {
+      "p_churn": 0.0,
+      "displayed_score": "0.0000%",
+      "y_pred": 0
+    },
+    {
+      "p_churn": 0.2883144162022922,
+      "displayed_score": "28.8314%",
+      "y_pred": 1
+    }
+  ],
+  "missing_and_invalid_inputs_rejected": true,
+  "repeat_submission_identical": true,
+  "portable_startup_verified": true,
+  "historical_artifacts_unchanged": true,
+  "binary_and_fitted_training_arrays_unchanged": true,
+  "environment": {
+    "python": "3.14.11",
+    "os": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "machine": "AMD64",
+    "implementation": "CPython",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "joblib": "1.6.0",
+      "streamlit": "1.68.0"
+    }
+  },
+  "evaluation_note": "Already examined holdout; reconciled evaluation is not a new independent evaluation.",
+  "original_score_reproduction_claimed": false,
+  "original_scenario_function_logic_verified_unchanged": true,
+  "manual_browser_checks": [
+    "canonical notice",
+    "canonical T06 and T07 metrics in model information",
+    "already examined holdout limitation"
+  ],
+  "reference_tolerance": {
+    "rtol": 1e-12,
+    "atol": 1e-12
+  }
+}

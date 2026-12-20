@@ -1,0 +1,104 @@
+{
+  "classifier": "KNN",
+  "hyperparameters": {
+    "n_neighbors": 3,
+    "weights": "distance"
+  },
+  "features": [
+    "Call  Failure",
+    "Complains",
+    "Subscription  Length",
+    "Charge  Amount",
+    "Seconds of Use",
+    "Frequency of use",
+    "Frequency of SMS",
+    "Distinct Called Numbers",
+    "Tariff Plan",
+    "Age"
+  ],
+  "preprocessing": {
+    "numeric_imputation": "median",
+    "categorical_imputation": "most_frequent",
+    "categorical_encoding": "OneHotEncoder(handle_unknown='ignore')",
+    "scaling": true
+  },
+  "decision_threshold": 0.23,
+  "positive_class": {
+    "label": 1,
+    "meaning": "Churn"
+  },
+  "error_costs": {
+    "false_positive": 1,
+    "false_negative": 5,
+    "units": "hypothetical relative cost units"
+  },
+  "required_raw_input_variables": [
+    "Call  Failure",
+    "Complains",
+    "Subscription  Length",
+    "Charge  Amount",
+    "Seconds of Use",
+    "Frequency of use",
+    "Frequency of SMS",
+    "Distinct Called Numbers",
+    "Tariff Plan",
+    "Age"
+  ],
+  "probability_note": "predict_proba outputs are uncalibrated model scores and must not be interpreted as reliable real-world churn probabilities.",
+  "dependency_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "joblib": "1.6.0"
+  },
+  "python_version": "3.14.11",
+  "sklearn_version": "1.10.0",
+  "original_training_metadata": {
+    "python_version": "3.13.3",
+    "dependency_versions": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "joblib": "1.6.0"
+    }
+  },
+  "status": "canonical frozen reconciliation v1",
+  "artifact_path": "results/t06_final_pipeline.joblib",
+  "artifact_sha256": "3da7e2370e571ad81e45222d977c8c01144b42a4735674cfe0db7ca60de0b60b",
+  "classifier_parameters": {
+    "algorithm": "auto",
+    "leaf_size": 30,
+    "metric": "minkowski",
+    "metric_params": null,
+    "n_jobs": null,
+    "n_neighbors": 3,
+    "p": 2,
+    "weights": "distance"
+  },
+  "environment": {
+    "python": "3.14.11",
+    "os": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "machine": "AMD64",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "joblib": "1.6.0",
+      "streamlit": "1.68.0"
+    },
+    "implementation": "CPython"
+  },
+  "selection_reason": "Code-faithful reconstruction of predefined T06 training procedure, designated by user; not chosen by holdout performance.",
+  "evaluation_note": "Already examined holdout; reconciled evaluation is not a new independent evaluation.",
+  "historical_recovery": "Original artifact unavailable. Exact historical score reproduction is not claimed.",
+  "reference_tolerance": {
+    "rtol": 1e-12,
+    "atol": 1e-12
+  },
+  "source_sha256": {
+    "data/iranian_churn.csv": "395d04854ce6daa1cdee8ab820df5a90691de9277dbba72096b8b01a60a655d1",
+    "data/fixed_split.json": "e0f5d30cfd34af23ee3fed9411bffb8e30c3049f1ff66f5519840a0e0f210b82"
+  }
+}

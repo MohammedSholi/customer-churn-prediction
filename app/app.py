@@ -1,17 +1,16 @@
 """T08: inference-only Streamlit interface for the frozen T06 pipeline."""
 
-import json
-import importlib.metadata
+import sys
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
-from sklearn.utils.validation import check_is_fitted
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
+sys.path.insert(0, str(ROOT))
+from src.canonical_model import load_canonical_model, check_reference_scores, RECONCILED
 
 # Names and meanings come from T01's data dictionary; no excluded inputs.
 FIELDS = {
@@ -35,30 +34,15 @@ CATEGORIES = {
 
 @st.cache_resource
 def load_artifacts():
-    """Load the existing pipeline, never fit or rebuild its preprocessing."""
-    config = json.loads((RESULTS / "t06_model_config.json").read_text(encoding="utf-8"))
-    frozen = json.loads((RESULTS / "t06_frozen_decisions.json").read_text(encoding="utf-8"))
-    if any(config.get(key) != value for key, value in frozen.items()):
-        raise ValueError("Model configuration differs from frozen T06 decisions.")
+    """Use the same checksum-verified canonical binary as reconciled T06/T07."""
+    model, config = load_canonical_model()
     if config["features"] != list(FIELDS) or config["required_raw_input_variables"] != list(FIELDS):
         raise ValueError("Unexpected input schema.")
-    threshold = config["decision_threshold"]
-    if not isinstance(threshold, (int, float)) or not np.isfinite(threshold) or not 0 <= threshold <= 1:
-        raise ValueError("Invalid saved threshold.")
-    if config["positive_class"]["label"] != 1:
-        raise ValueError("Unexpected positive class.")
-    if any(importlib.metadata.version(package) != version
-           for package, version in config["dependency_versions"].items()):
-        raise ValueError("Use the pinned model dependencies.")
-    model = joblib.load(RESULTS / "t06_final_pipeline.joblib")
-    check_is_fitted(model)
-    if list(model.feature_names_in_) != config["features"] or not hasattr(model, "predict_proba"):
-        raise ValueError("Pipeline schema or score method differs from T06.")
-    if set(model.classes_) != {0, 1}:
-        raise ValueError("Unexpected classifier labels.")
-    classifier = model.named_steps["classifier"]
-    if any(classifier.get_params().get(key) != value for key, value in config["hyperparameters"].items()):
-        raise ValueError("Pipeline parameters differ from T06.")
+    # Synthetic cases include a tied-neighbor input; no holdout dataset is loaded.
+    cases = pd.read_csv(RECONCILED / "app_reference_cases.csv")
+    scores = check_reference_scores(model, cases)
+    if not np.array_equal((scores >= config["decision_threshold"]).astype(int), cases["y_pred"]):
+        raise ValueError("Canonical reference decisions differ on this environment.")
     return model, config
 
 
@@ -95,7 +79,7 @@ def predict_customer(model, config, frame):
 
 def show_model_information(config):
     with st.expander("Model information and limitations"):
-        st.write(f"Saved T06 classifier settings: {config['classifier']}; "
+        st.write(f"Canonical frozen classifier: {config['classifier']}; "
                  f"neighbors: {config['hyperparameters']['n_neighbors']}; "
                  f"voting weights: {config['hyperparameters']['weights']}.")
         st.markdown("Source: [Iranian Churn, UCI ID 563](https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset), "
@@ -105,20 +89,20 @@ def show_model_information(config):
                  f"and false alarms using illustrative costs: false positive = {costs['false_positive']}, "
                  f"false negative = {costs['false_negative']} ({costs['units']}). These are not measured financial costs.")
         try:
-            historical = pd.read_csv(RESULTS / "t06_holdout_comparison.csv")
+            historical = pd.read_csv(RECONCILED / "t06_holdout_comparison.csv")
             row = historical.loc[np.isclose(historical["threshold"], config["decision_threshold"])].iloc[0]
-            st.write("Historical T06 holdout results (639 customers): "
+            st.write("Canonical reconciled T06 results (639 customers; already examined holdout, not a new independent evaluation): "
                      f"accuracy {row['accuracy']:.2%}, precision {row['precision']:.2%}, "
                      f"recall {row['recall']:.2%}, F1 {row['f1']:.4f}, ROC-AUC {row['roc_auc']:.4f}; "
                      f"illustrative total error cost {row['total_error_cost']:.0f}.")
-            robustness = pd.read_csv(RESULTS / "t07_robustness_metrics.csv")
+            robustness = pd.read_csv(RECONCILED / "t07_robustness_metrics.csv")
             missing = robustness.loc[(robustness["scenario"] == "Missingness") & np.isclose(robustness["level"], .3)].iloc[0]
-            st.write(f"T07 synthetic stress test: 30% randomly missing input cells reduced F1 to {missing['f1']:.4f} "
+            st.write(f"Canonical T07 synthetic stress test: 30% randomly missing input cells reduced F1 to {missing['f1']:.4f} "
                      f"and increased illustrative error cost to {missing['total_error_cost']:.0f}. "
                      "Noise and synthetic usage shifts also changed performance. These experiments do not predict actual future performance.")
         except (OSError, ValueError, KeyError, IndexError):
-            st.info("Historical evaluation details could not be loaded. See the T06 and T07 experiment log.")
-        st.write("Historical results are not guarantees for unseen customers. This is one Iranian telecom dataset and one holdout split, "
+            st.info("Canonical evaluation details could not be loaded. See results/reconciled/ and the experiment log.")
+        st.write("Reconciled results are not guarantees for unseen customers. Historical T06/T07 results remain archived separately; exact original scores were not recovered. This is one Iranian telecom dataset and one holdout split, "
                  "with class imbalance, repeated feature vectors and no customer identifiers. "
                  "Operational input timing and some source definitions remain unverified. "
                  "The model may become less reliable when customer behavior or input data quality changes.")
@@ -133,24 +117,15 @@ def main():
     try:
         model, config = load_artifacts()
     except FileNotFoundError:
-        st.error("A required T06 model artifact is missing. Restore the original fitted "
-                 "results/t06_final_pipeline.joblib and its T06 configuration files, then restart the application.")
+        st.error("A required canonical model artifact is missing. Restore "
+                 "results/t06_final_pipeline.joblib and results/reconciled/ configuration/reference files, then restart the application.")
         st.stop()
     except Exception:
         st.error("The saved T06 model could not be loaded or does not match its configuration. "
-                 "Use the original T06 artifacts and the project's pinned dependencies, then restart the application.")
+                 "Use the canonical artifacts and pinned dependencies, then restart. If the reference scores differ across computers, use the recorded canonical execution environment.")
         st.stop()
-    verification_path = RESULTS / "t08_artifact_verification.json"
-    if verification_path.exists():
-        try:
-            verification = json.loads(verification_path.read_text(encoding="utf-8"))
-            if not verification["t06_holdout_metrics_match_at_both_saved_thresholds"]:
-                st.warning("This pipeline was recreated from the saved T06 training procedure. "
-                           "Its settings and threshold are unchanged, but its predictions do not fully reproduce "
-                           "the original evaluation. Historical T06 results below are not verified performance "
-                           "of this recreated artifact. Use for the university demonstration with this limitation.")
-        except (OSError, ValueError, KeyError):
-            st.warning("The model recreation verification record could not be read.")
+    st.caption("Canonical reconstructed model: predefined T06 settings, not selected for better holdout performance. "
+               "Reconciled evaluation reuses an already examined holdout; exact historical score reproduction is not claimed.")
     st.subheader("Customer information")
     st.write("Enter aggregates from the first nine months to support a month-12 churn prediction. "
              "Complete every field. Numerical counts are nonnegative integers; no undocumented upper ranges are imposed.")
@@ -177,7 +152,7 @@ def main():
             try:
                 score, churn = predict_customer(model, config, frame)
             except Exception:
-                st.error("A prediction could not be produced. Check the customer inputs and original T06 model artifacts.")
+                st.error("A prediction could not be produced. Check the customer inputs and canonical model artifacts.")
             else:
                 st.subheader("Prediction result")
                 if churn:

@@ -1,6 +1,10 @@
 
 # Telecom Customer Churn Prediction
 
+Current T06–T08 results are canonical only in `results/reconciled/`. See
+**Canonical model reconciliation** below for the frozen model, reproduction
+workflow and report guidance. Historical results remain preserved.
+
 A Cost-Sensitive Machine Learning Decision Support System.
 
 ## Course Information
@@ -397,7 +401,7 @@ T06 artifacts are saved under `results/` with the `t06_` prefix.
 - `results/t07_verification.json`
 <!-- T07-SECTION-END -->
 
-## T08 — Streamlit decision-support application
+## Historical T08 implementation and artifact investigation (superseded by reconciliation)
 
 From the repository root on Windows:
 
@@ -490,3 +494,143 @@ three synthetic examples against the included binary and reject missing,
 negative, fractional, infinite and invalid categorical inputs. Details are
 saved in `results/t08_app_verification.json`. No separate testing framework,
 cloud deployment or final technical report is introduced.
+
+
+## Canonical model reconciliation
+
+Use **`results/reconciled/` for the final technical report's T06–T08 findings**.
+The historical `results/t06_*`, `results/t07_*` and original notebooks remain
+unchanged for transparency. They describe the original, unavailable fitted
+artifact and must not be mixed with canonical robustness or application results.
+The earlier T08 implementation notes above describe the pre-reconciliation state.
+
+The current reconstructed binary is designated canonical because it follows
+the original predefined T06 procedure, **not because it achieves better holdout
+results**. No classifier settings, preprocessing, features, thresholds, costs
+or neighbor tie rules changed. This is reconciliation on an **already examined
+holdout**, not a new independent evaluation. Exact historical score reproduction
+is not claimed.
+
+One frozen binary is shared by evaluation, robustness and application code:
+
+- Binary: `results/t06_final_pipeline.joblib` (not retrained or reserialized).
+- Canonical configuration: `results/reconciled/canonical_model_config.json`.
+- Shared inference-only loader: `src/canonical_model.py`.
+- SHA-256: `3da7e2370e571ad81e45222d977c8c01144b42a4735674cfe0db7ca60de0b60b`.
+- KNN: n_neighbors=3, weights=distance, algorithm=auto (fitted kd_tree),
+  leaf_size=30, metric=minkowski, p=2, metric_params=None, n_jobs=None.
+- Same ten original inputs and fitted T01 scaled imputation/one-hot pipeline;
+  churn=1; inclusive decision rule score >= 0.23; illustrative FP=1, FN=5 costs.
+
+The canonical configuration records full classifier parameters, feature order,
+source/split hashes, artifact checksum, Python/dependency versions and operating
+system information. Recorded execution environment: Windows AMD64, Python
+3.14.11; NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, Scikit-learn 1.10.0,
+joblib 1.6.0 and Streamlit 1.68.0. See the JSON for the complete OS version.
+
+### Reproduce and verify the canonical results
+
+Install the unchanged `requirements.txt` in the project environment as described
+above. Use these notebooks in order, executing **Run All**:
+
+1. `notebooks/06_reconciled_evaluation.ipynb`: evaluate the already fitted binary,
+   save full scores, metrics, error analysis, confusion matrices and ROC plot.
+2. `notebooks/07_reconciled_robustness.ipynb`: rerun the original scenarios with
+   identical levels/seeds, rounding and training-range clipping; no fitting.
+3. `notebooks/08_canonical_verification.ipynb`: verify all T06/T07 reference
+   scores and T08 predictions, built-in Streamlit form checks, portability,
+   immutable history and the artifact checksum.
+
+The new notebooks are intentionally separate; do not rerun original historical
+T06/T07 notebooks into their old output paths. They would train/write historical
+artifacts. Normal reproduction and app startup never call
+`src/restore_t06_model.py` or repeat model fitting, tuning or threshold selection.
+
+For programmatic execution from the repository root:
+
+```python
+from pathlib import Path
+import nbformat
+from nbclient import NotebookClient
+
+for name in ['06_reconciled_evaluation', '07_reconciled_robustness',
+             '08_canonical_verification']:
+    path = Path('notebooks') / (name + '.ipynb')
+    notebook = nbformat.read(path, as_version=4)
+    NotebookClient(notebook, timeout=240, resources={
+        'metadata': {'path': str(Path.cwd())}
+    }).execute()
+    nbformat.write(notebook, path)
+```
+
+Reference tables are frozen against silent replacement: reruns compare existing
+inputs, indices, labels and scores at rtol=atol=1e-12. If a different machine fails
+the checks, retain the references and use/investigate the recorded environment;
+do not regenerate references or adjust model settings to force agreement.
+The app checks the artifact checksum and a synthetic score suite at startup,
+including a tied-neighbor example, without reading the original holdout dataset.
+The complete notebook verification additionally checks all 639 clean raw-input
+app predictions and all 7,668 clean/perturbed robustness reference scores.
+
+Launch the canonical app from the repository root:
+
+```powershell
+.venv\Scripts\Activate.ps1
+python -m streamlit run app/app.py
+```
+
+On macOS/Linux, activate with `source .venv/bin/activate`, then use the same
+`python -m streamlit run app/app.py` command. Native-build portability must pass
+the saved reference checks; matching version numbers alone is insufficient.
+
+Startup now loads the canonical configuration and shared binary. Model information
+displays canonical evaluation/robustness figures and clearly states the already
+examined holdout limitation. The ten input fields, validation, uncalibrated score
+explanation and retention recommendations are unchanged.
+
+### Canonical results and historical transparency
+
+At threshold 0.23:
+
+| Metric | Historical T06 | Canonical reconciled T06 |
+| --- | ---: | ---: |
+| Accuracy | 0.946792 | 0.946792 |
+| Precision | 0.785124 | 0.759398 |
+| Recall | 0.922330 | 0.980583 |
+| F1 | 0.848214 | 0.855932 |
+| ROC-AUC | 0.953702 | 0.981235 |
+| False positives | 26 | 32 |
+| False negatives | 8 | 2 |
+| Illustrative total error cost | 66 | 42 |
+
+Nearest-neighbor mechanism: twelve holdout records share one input vector
+(subscription 37, tariff 1, source age 25, remaining inputs zero), split six/six
+between target classes. Their third neighbor is tied between conflicting labels
+(e.g. original zero-based training rows 401 and 918). Current inference chooses
+a churn-labeled tied neighbor, yielding 0.2883144162; a tied non-churn neighbor
+would yield zero. The diagnostic alternate vote accounts for the FP/FN gap and
+all saved T07 clean-example differences, but its AUC 0.953629909 is still slightly
+different from historical 0.953702362. It was not substituted into this model.
+The original binary was never committed; native-build tie ordering is plausible,
+but the exact missing historical runtime/score vector cannot be established.
+
+Canonical outputs include:
+
+- `t06_reference_predictions.csv`: 639 original row indices, raw inputs, true
+  labels, complete scores and default/frozen-threshold predictions.
+- `t06_holdout_comparison.csv`, `t06_historical_comparison.csv`, confusion/ROC
+  plots, misclassified rows, error profiles and categorical error counts.
+- `t07_reference_predictions.csv`: all 7,668 scenario inputs, row indices,
+  labels, scores, predictions, levels and seeds; robustness metrics, transition
+  summaries/examples and failure analysis retain their original experiment form.
+- `app_reference_cases.csv`: synthetic portability checks, including the tied
+  input, without needing source/holdout data at application startup.
+- `t06_verification.json`, `t07_verification.json`, `t08_verification.json`,
+  `canonical_model_config.json` and `historical_sha256.json`.
+
+Synthetic missingness remained most damaging: at 30% missing cells canonical
+F1 fell from 0.8559 to 0.6142 and illustrative cost rose from 42 to 198. Noise
+and usage shifts also changed results. Full figures and seeds are in the
+canonical CSVs. These synthetic stress tests do not forecast actual future
+performance. Scores remain uncalibrated, and conflicting duplicate vectors,
+operational timing and cross-platform tie sensitivity remain limitations.

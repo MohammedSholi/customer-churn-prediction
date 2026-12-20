@@ -313,3 +313,37 @@ T06 outputs use the `t06_` prefix in the `results/` directory, including holdout
 - Actual browser verification: started with `python -m streamlit run app/app.py`; observed understandable missing-artifact error before recreation; verified ten fields, incomplete-form rejection, a valid synthetic submission and repeated identical result (0.0000% churn score, non-churn, threshold 0.23).
 - Built-in Streamlit AppTest/direct checks: three synthetic inputs matched the included pipeline exactly, including both output classes and both tariff categories; seven missing/negative/fractional/nonfinite/invalid-category values rejected. Fitted training arrays, scaler means and binary hash remained unchanged. No separate testing framework was added.
 - Saved application checks in `results/t08_app_verification.json`. README documents startup, input definitions, artifact locations, reproducible handover, score interpretation and limitations. Remaining limitations: unresolved original-artifact parity, uncalibrated scores, dataset definitions/timing/identity limitations and sensitivity to changed behavior/input quality. No final technical report or comprehensive audit was started.
+
+## Canonical T06–T08 reconciliation
+
+- Canonical binary is the existing code-faithful reconstruction, designated by user instruction for adherence to predefined T06 training, not superior holdout performance. No retraining, tuning or decision changes.
+- Unchanged configuration: KNN n_neighbors=3, weights=distance, algorithm=auto (kd_tree), leaf_size=30, Minkowski p=2, metric_params=None, n_jobs=None; same ten inputs and fitted preprocessing; threshold 0.23; FP=1, FN=5 illustrative costs.
+- Artifact SHA-256: 3da7e2370e571ad81e45222d977c8c01144b42a4735674cfe0db7ca60de0b60b. Full settings/environment/source hashes: results/reconciled/canonical_model_config.json.
+- Original historical T06/T07 files and notebooks preserved byte-for-byte; inventory: results/reconciled/historical_sha256.json. T01–T05 code/artifacts untouched.
+- Use results/reconciled/ for final technical report T06–T08 results. Historical results remain a separately labeled provenance record; do not mix model versions.
+- Already examined holdout: this is reconciliation, not a new independent evaluation. No exact historical score reproduction is claimed.
+- Historical versus canonical at 0.23: accuracy 0.946792/0.946792; precision 0.785124/0.759398; recall 0.922330/0.980583; F1 0.848214/0.855932; AUC 0.953702/0.981235; FP 26/32; FN 8/2; illustrative cost 66/42.
+- Tie mechanism: a twelve-row identical-input holdout group (six per class) has equally close third-neighbor choices with conflicting labels. Current score 0.2883144162 versus alternative non-churn vote zero explains the confusion-count gap and saved T07 clean-label differences. Alternate-vote AUC 0.953629909 leaves a residual versus historical 0.953702362; no alternative votes or tie rules were applied. Original binary unavailable; exact historical native runtime not recovered.
+
+Canonical robustness results (same original perturbation functions, levels, seeds, rounding and clipping):
+
+| scenario | level | seed | accuracy | precision | recall | f1 | roc_auc | total_error_cost |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Clean | 0.0000 | 42 | 0.9468 | 0.7594 | 0.9806 | 0.8559 | 0.9812 | 42 |
+| Missingness | 0.0500 | 43 | 0.9358 | 0.7313 | 0.9515 | 0.8270 | 0.9636 | 61 |
+| Missingness | 0.1000 | 44 | 0.9139 | 0.6644 | 0.9417 | 0.7791 | 0.9507 | 79 |
+| Missingness | 0.2000 | 45 | 0.8592 | 0.5436 | 0.7864 | 0.6429 | 0.8570 | 178 |
+| Missingness | 0.3000 | 46 | 0.8466 | 0.5166 | 0.7573 | 0.6142 | 0.8350 | 198 |
+| GaussianNoise | 0.0500 | 52 | 0.9390 | 0.7500 | 0.9320 | 0.8312 | 0.9569 | 67 |
+| GaussianNoise | 0.1000 | 53 | 0.9374 | 0.7442 | 0.9320 | 0.8276 | 0.9562 | 68 |
+| GaussianNoise | 0.2000 | 54 | 0.9202 | 0.6970 | 0.8932 | 0.7830 | 0.9311 | 95 |
+| DistributionShift | 0.9000 | 62 | 0.9390 | 0.7424 | 0.9515 | 0.8340 | 0.9645 | 59 |
+| DistributionShift | 1.1000 | 63 | 0.9468 | 0.7634 | 0.9709 | 0.8547 | 0.9747 | 46 |
+| DistributionShift | 0.8000 | 64 | 0.9311 | 0.7252 | 0.9223 | 0.8120 | 0.9425 | 76 |
+| DistributionShift | 1.2000 | 65 | 0.9280 | 0.7080 | 0.9417 | 0.8083 | 0.9544 | 70 |
+
+- Executed 06_reconciled_evaluation.ipynb, 07_reconciled_robustness.ipynb and 08_canonical_verification.ipynb. Complete references: 639 T06 rows and 7,668 T07 rows, including raw inputs, true labels, scores, predictions and dataset indices.
+- T08 uses src/canonical_model.py with the same canonical config and checksum-verified binary. Synthetic startup reference includes a tied input; no original source/holdout data is required for application prediction.
+- Verification: all 639 clean scores match T06/T07 and T08 raw-input predictions; all scenario scores and metrics recomputed; form integration checks four synthetic cases, missing/invalid inputs, repeatability and portable startup; historical/source/model SHA checks pass; no fitting performed.
+- Actual browser check confirmed canonical model notice, reconciled metrics (F1 0.8559, AUC 0.9812, cost 42), canonical 30%-missing result (F1 0.6142, cost 198), threshold/cost settings and evaluation limitations.
+- Remaining limitations: uncalibrated scores, tied/conflicting vectors and cross-platform sensitivity, missing original binary, unverified timing/customer identity, synthetic rather than observed future shifts. No comprehensive audit or final technical report started.

@@ -1,0 +1,22 @@
+{
+  "results/t06_final_pipeline.joblib": "3da7e2370e571ad81e45222d977c8c01144b42a4735674cfe0db7ca60de0b60b",
+  "results/t06_fit_warnings.csv": "052132a3c911e0ece46b7c2c202a180719e275747cc416e41e48947bf1a0b88c",
+  "results/t06_fold_scores.csv": "22f21493c221246214a867988582de052f8269b02a84c9c8802d1714d9ef9882",
+  "results/t06_frozen_decisions.json": "1414146d2f90ff5096335985450c9d64a79c884617cfb91751808cab552d36d3",
+  "results/t06_holdout_comparison.csv": "12be5823e61b2fe8c69ec7ab0ad368dc1fd4c5a1576b83e265d008e18a345164",
+  "results/t06_holdout_confusion_matrices.png": "add6452072db22fb2c986d0c8c6dbdaaf87e11068b31bd493fa6d723b3b72ce6",
+  "results/t06_holdout_roc.png": "dffb2caa24f44c18bd27a50ad5806ad4166e521199f44d4fd05580328f8706b2",
+  "results/t06_model_config.json": "e2374c7bd8809893a1d516558f385cee3cd1dd17e92bac6e973a2a48cd8a88b8",
+  "results/t06_threshold_cost.png": "2ee18d40808c7f67a36011503284196e7f90b68ddc16b9f31aa8778bb3bfad85",
+  "results/t06_threshold_search.csv": "ba2c8ad622101c0627d2e6d343e9b0fe1c64d1f85dfb3cd9f35a61a344f6b2df",
+  "results/t06_validation_comparison.csv": "290459dc6d380d2229f006908c01eaad8d755ac0be57ede79434a63c20c43e61",
+  "results/t06_validation_roc.png": "9de712f93037bb9790fdcf298b8c6a52adc5ec9e6d29fee47e2010ef52757c25",
+  "results/t06_verification.json": "14939b2ebf9cac6ad344e3d7f21dd7420084629c7e4196bd52ea31db6fdb7d0f",
+  "results/t07_failure_analysis.json": "5d2e617de1d329aee6173fa502916cbcc891550662b58169e025960b19ca38d6",
+  "results/t07_robustness_metrics.csv": "ab29bfc7e85c87ea885986258b1e78ed7cacd8e94ee8049d796c6b53826c71fd",
+  "results/t07_transition_examples.csv": "0e949d56c6b413a2205c689915707d6c576d8be00e82a6188cf160aef61c7d62",
+  "results/t07_transition_summary.csv": "c60a5d31f3faaf133abe8f865cdaaf6580ff94de6f8e68fe05e720d238c0ca1e",
+  "results/t07_verification.json": "daccce9422f9bfd6b2c77bfbde4f52282fe64ce67802c01c2ab0f44152e1869d",
+  "notebooks/06_model_evaluation.ipynb": "12b135f0435ccca19bf070eb0d0053e767aa3b1239836e803fdcb397b8f4381d",
+  "notebooks/07_robustness_experiments.ipynb": "71ed905ab752d76208137620988fb5f732eec3f93d380f2bdb07433764041b5c"
+}

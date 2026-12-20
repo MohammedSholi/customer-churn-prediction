@@ -1,0 +1,34 @@
+{
+  "python_version": "3.14.11",
+  "numpy_version": "2.5.5",
+  "pandas_version": "3.1.2",
+  "sklearn_version": "1.10.0",
+  "joblib_version": "1.6.0",
+  "holdout_rows": 639,
+  "experiments_completed": 11,
+  "clean_reference_matches_t06": true,
+  "threshold_unchanged": 0.23,
+  "labels_unchanged": true,
+  "holdout_feature_frame_unchanged": true,
+  "dataset_split_model_file_hashes_unchanged": true,
+  "fitted_pipeline_unchanged": true,
+  "no_model_or_preprocessor_fit_performed": true,
+  "all_metrics_saved": true,
+  "artifact_sha256": "3da7e2370e571ad81e45222d977c8c01144b42a4735674cfe0db7ca60de0b60b",
+  "evaluation_note": "Already examined holdout; reconciled evaluation is not a new independent evaluation.",
+  "environment": {
+    "python": "3.14.11",
+    "os": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "machine": "AMD64",
+    "implementation": "CPython",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "joblib": "1.6.0",
+      "streamlit": "1.68.0"
+    }
+  }
+}

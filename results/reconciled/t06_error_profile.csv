@@ -1,0 +1,3 @@
+error_type,count,Call  Failure__mean,Call  Failure__median,Complains__mean,Complains__median,Subscription  Length__mean,Subscription  Length__median,Charge  Amount__mean,Charge  Amount__median,Seconds of Use__mean,Seconds of Use__median,Frequency of use__mean,Frequency of use__median,Frequency of SMS__mean,Frequency of SMS__median,Distinct Called Numbers__mean,Distinct Called Numbers__median,Tariff Plan__mean,Tariff Plan__median,Age__mean,Age__median
+False negative,2,2.5,2.5,0.0,0.0,35.0,35.0,0.5,0.5,210.0,210.0,6.0,6.0,19.5,19.5,3.0,3.0,1.0,1.0,40.0,40.0
+False positive,32,5.53125,5.0,0.0625,0.0,35.8125,37.0,0.1875,0.0,1523.90625,1051.5,27.09375,18.0,14.15625,7.5,10.65625,10.0,1.0,1.0,29.21875,30.0
