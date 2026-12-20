@@ -1,0 +1,61 @@
+fold,transformed_feature,original_feature,anova_f,p_value,selected
+1,numeric__Call  Failure,Call  Failure,0.6507756164244868,0.4199312858181207,False
+1,numeric__Subscription  Length,Subscription  Length,6.471455067124671,0.011036621726454589,False
+1,numeric__Charge  Amount,Charge  Amount,78.50025083551276,1.7253420054743136e-18,False
+1,numeric__Seconds of Use,Seconds of Use,186.43884839384828,1.185218941149007e-40,True
+1,numeric__Frequency of use,Frequency of use,195.64719632362667,1.7333546337721227e-42,True
+1,numeric__Frequency of SMS,Frequency of SMS,104.75450271389306,5.327660879517034e-24,True
+1,numeric__Distinct Called Numbers,Distinct Called Numbers,163.97113589772562,3.8507547331239025e-36,True
+1,numeric__Age,Age,0.444935219705979,0.504826834627104,False
+1,categorical__Complains_0,Complains,739.39553293298,7.607990442306515e-139,True
+1,categorical__Complains_1,Complains,739.3955329329793,7.607990442308432e-139,True
+1,categorical__Tariff Plan_1,Tariff Plan,27.943936996010184,1.3848494864882682e-07,False
+1,categorical__Tariff Plan_2,Tariff Plan,27.943936996012784,1.3848494864864307e-07,False
+2,numeric__Call  Failure,Call  Failure,0.006641740862749988,0.9350549268451833,False
+2,numeric__Subscription  Length,Subscription  Length,3.2376742461123427,0.07211273334505668,False
+2,numeric__Charge  Amount,Charge  Amount,86.43111699718413,3.6478967010379206e-20,False
+2,numeric__Seconds of Use,Seconds of Use,193.7611394858001,4.0609003902682906e-42,True
+2,numeric__Frequency of use,Frequency of use,194.47079145170682,2.9334929714878133e-42,True
+2,numeric__Frequency of SMS,Frequency of SMS,100.02925394997956,5.1346473646352346e-23,True
+2,numeric__Distinct Called Numbers,Distinct Called Numbers,152.44977141616064,8.22716182551324e-34,True
+2,numeric__Age,Age,0.1156643020210398,0.7338208808357267,False
+2,categorical__Complains_0,Complains,852.5451985907615,1.5880489714488687e-156,True
+2,categorical__Complains_1,Complains,852.5451985907644,1.5880489714471648e-156,True
+2,categorical__Tariff Plan_1,Tariff Plan,22.28860502288502,2.507986609549707e-06,False
+2,categorical__Tariff Plan_2,Tariff Plan,22.28860502288579,2.5079866095487105e-06,False
+3,numeric__Call  Failure,Call  Failure,0.1173946986702778,0.7319133879271095,False
+3,numeric__Subscription  Length,Subscription  Length,2.9886628930756327,0.08400316405312304,False
+3,numeric__Charge  Amount,Charge  Amount,88.08559999201678,1.6378636580099558e-20,False
+3,numeric__Seconds of Use,Seconds of Use,192.79728010605052,6.343361245041162e-42,True
+3,numeric__Frequency of use,Frequency of use,201.76085204800125,1.0500629187168656e-43,True
+3,numeric__Frequency of SMS,Frequency of SMS,99.35589653944113,7.10711741309919e-23,True
+3,numeric__Distinct Called Numbers,Distinct Called Numbers,167.62992869665715,6.992897115886273e-37,True
+3,numeric__Age,Age,2.7771149241056485,0.09577631500771851,False
+3,categorical__Complains_0,Complains,905.2384228988735,1.813146319083775e-164,True
+3,categorical__Complains_1,Complains,905.2384228988666,1.813146319088175e-164,True
+3,categorical__Tariff Plan_1,Tariff Plan,18.978767069871925,1.388479058095873e-05,False
+3,categorical__Tariff Plan_2,Tariff Plan,18.978767069867754,1.3884790580988766e-05,False
+4,numeric__Call  Failure,Call  Failure,0.06001717637936917,0.8064938396903125,False
+4,numeric__Subscription  Length,Subscription  Length,3.7118778141537367,0.05416762548434068,False
+4,numeric__Charge  Amount,Charge  Amount,79.72153780279292,9.504714355894997e-19,False
+4,numeric__Seconds of Use,Seconds of Use,194.78292985910574,2.5532989539385333e-42,True
+4,numeric__Frequency of use,Frequency of use,198.80484288792064,4.052698722752088e-43,True
+4,numeric__Frequency of SMS,Frequency of SMS,94.6856216167963,6.742717445355272e-22,True
+4,numeric__Distinct Called Numbers,Distinct Called Numbers,156.39851264114844,1.303517071876536e-34,True
+4,numeric__Age,Age,0.8726565172019125,0.35033329480054015,False
+4,categorical__Complains_0,Complains,863.6293092115346,3.4450054401506785e-158,True
+4,categorical__Complains_1,Complains,863.6293092115292,3.4450054401567222e-158,True
+4,categorical__Tariff Plan_1,Tariff Plan,22.326076062769367,2.4602144446057968e-06,False
+4,categorical__Tariff Plan_2,Tariff Plan,22.32607606276754,2.46021444460811e-06,False
+5,numeric__Call  Failure,Call  Failure,0.9830078897100968,0.32157678921923494,False
+5,numeric__Subscription  Length,Subscription  Length,2.7805037180239407,0.0955740853436696,False
+5,numeric__Charge  Amount,Charge  Amount,75.91755547604092,6.066565713368378e-18,False
+5,numeric__Seconds of Use,Seconds of Use,187.53638886887367,7.08613523091473e-41,True
+5,numeric__Frequency of use,Frequency of use,197.59650230074323,7.027543866639235e-43,True
+5,numeric__Frequency of SMS,Frequency of SMS,97.9449893201756,1.4007708808125597e-22,True
+5,numeric__Distinct Called Numbers,Distinct Called Numbers,159.99006896574213,2.4381542428619555e-35,True
+5,numeric__Age,Age,0.7209736805093078,0.39592592497622414,False
+5,categorical__Complains_0,Complains,764.8421932068053,6.419839417880356e-143,True
+5,categorical__Complains_1,Complains,764.8421932068106,6.419839417868024e-143,True
+5,categorical__Tariff Plan_1,Tariff Plan,24.777101926953435,6.98465489961316e-07,False
+5,categorical__Tariff Plan_2,Tariff Plan,24.77710192694991,6.984654899625765e-07,False

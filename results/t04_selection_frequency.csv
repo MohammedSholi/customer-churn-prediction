@@ -1,0 +1,13 @@
+transformed_feature,original_feature,selected_folds,percent_folds
+numeric__Call  Failure,Call  Failure,0,0.0
+numeric__Subscription  Length,Subscription  Length,0,0.0
+numeric__Charge  Amount,Charge  Amount,0,0.0
+numeric__Seconds of Use,Seconds of Use,5,100.0
+numeric__Frequency of use,Frequency of use,5,100.0
+numeric__Frequency of SMS,Frequency of SMS,5,100.0
+numeric__Distinct Called Numbers,Distinct Called Numbers,5,100.0
+numeric__Age,Age,0,0.0
+categorical__Complains_0,Complains,5,100.0
+categorical__Complains_1,Complains,5,100.0
+categorical__Tariff Plan_1,Tariff Plan,0,0.0
+categorical__Tariff Plan_2,Tariff Plan,0,0.0

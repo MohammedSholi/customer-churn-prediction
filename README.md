@@ -150,3 +150,101 @@ See `docs/experiment_log.md` for pooled and fold-level accuracy/F1 results.
 This simple implementation fully sorts distances for every query, has no
 probability output and expects finite, already-preprocessed numerical features.
 No tuning, controlled scaling experiments or holdout evaluation are performed.
+
+## Reproduce T04 and handover to Suad
+
+T01–T04 are Mohammed's completed scope. Suad continues with T05 (tuning),
+T06 (final selection/evaluation), T07 (robustness) and T08 (application).
+No implementation of those later tasks is included here.
+
+From the repository root, configure the environment using the existing pins:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Select `.venv` as the VS Code notebook kernel. Open
+`notebooks/04_feature_experiments.ipynb` and **Run All** from the repository root
+or `notebooks/`. No extra dependencies or downloads are needed. Earlier executed
+notebooks remain available; rerunning T01 is unnecessary for subsequent tasks.
+
+T04 reuses the existing APIs in `src/preprocessing.py` and `src/models.py`.
+Experiment A changes only numerical scaling in KNN(k=5). Experiment B adds
+`SelectKBest(f_classif, k=6)` after scaled preprocessing inside the pipeline.
+As clarified for T04, six means transformed columns, not original variables:
+the 10 originals expand to 12 one-hot/numerical columns. Every fit is fold-local.
+The same six columns were selected in every fold, representing five originals
+because both Complains indicators were selected. All five mean metrics improved
+with scaling here, while all five decreased after selection. These observations
+do not define a final model, feature set or threshold.
+
+For training-only work, load exactly the saved training rows and saved folds
+without reading holdout feature values or labels (run from the repository root):
+
+```python
+import json
+import numpy as np
+import pandas as pd
+from src.preprocessing import selected_features, feature_groups, TARGET
+
+split = json.load(open('data/fixed_split.json', encoding='utf-8'))
+cv = json.load(open('results/t02_cv_folds.json', encoding='utf-8'))
+training_rows = split['train_indices']
+assert training_rows == cv['training_dataset_rows']
+training_set = set(training_rows)
+training = pd.read_csv('data/iranian_churn.csv',
+    skiprows=lambda row: row > 0 and row - 1 not in training_set)
+training.index = sorted(training_rows)
+training = training.loc[training_rows].reset_index(drop=True)
+X, y = selected_features(training), training[TARGET]
+groups = np.asarray(cv['training_group_ids'])
+np.testing.assert_array_equal(groups, feature_groups(training))
+folds = [(np.asarray(f['train_positions']), np.asarray(f['validation_positions']))
+         for f in cv['folds']]
+```
+
+These positions index `X`/`y` in the saved T01 training order. Do not apply them
+to the complete dataset or regenerate the split. The general saved dataset and
+fixed-split APIs remain `load_dataset()` and `load_fixed_split()`; the latter
+performs source/split integrity checks including holdout class presence.
+Use the training-only approach above while the holdout is reserved.
+
+Construct fresh preprocessing/classification pipelines using existing APIs:
+
+```python
+from sklearn.base import clone
+from sklearn.feature_selection import SelectKBest, f_classif
+from sklearn.pipeline import Pipeline
+from src.preprocessing import build_preprocessor
+from src.models import build_model_pipelines
+
+pipelines = build_model_pipelines()  # Six fresh, unfitted T02 pipelines
+scaled_knn = pipelines['KNN']
+unscaled_knn = clone(scaled_knn).set_params(
+    preprocessing=build_preprocessor(scale=False))
+selected_knn = Pipeline([
+    ('preprocessing', build_preprocessor(scale=True)),
+    ('selection', SelectKBest(f_classif, k=6)),
+    ('classifier', clone(scaled_knn.named_steps['classifier'])),
+])
+# For each (fit, validation) in folds, fit a fresh clone only on X.iloc[fit],
+# y.iloc[fit], then predict X.iloc[validation]. Never prefit transforms globally.
+```
+
+T01 retains the source CSV/dictionary/split in `data/` and audit plots in
+`results/`. T02 results use `results/t02_*` (including the shared folds), and
+T03 results use `results/t03_*`. T04 outputs use `results/t04_*`:
+
+- `fold_scores.csv`, `model_comparison.csv`, `validation_predictions.csv`.
+- `paired_differences.csv`, `difference_summary.csv`: alternative minus baseline.
+- `selection_scores.csv`, `selected_features.json`, `selection_frequency.csv`,
+  `original_variable_frequency.csv`: named column support and original mapping.
+- `configuration.json`, `fit_warnings.json` and three PNG comparison/frequency plots.
+
+Each name above has the `t04_` prefix. Means and sample SDs use the same five
+folds (ddof=1). The notebook directly verifies saved metrics, control settings,
+fold-local fitted state, selected names and T02 scaled baseline reproduction.
+`docs/experiment_log.md` records results, worse configurations and limitations.
+Existing APIs, data, splits and T01–T03 result artifacts are preserved. Holdout
+records remain untouched; no final technical report is created.

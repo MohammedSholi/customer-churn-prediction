@@ -68,3 +68,51 @@ Fit warnings captured: 0. All six estimators completed all folds without fit war
 - Verification passed: complete notebook execution; manual arithmetic and deterministic rules; saved-fold membership and group separation; training-only scaler/imputer statistics; saved-result consistency; all mismatches accounted for.
 - Environment: Python 3.14.11, NumPy 2.5.5, pandas 3.1.2, Scikit-learn 1.10.0.
 - Limitations: full distance calculation and sort per query; no fast neighbor index, probability estimates or internal imputation. Equal-distance ordering can differ from library ordering; results apply only to these folds. No tuning, controlled scaling, model selection or tasks beyond T03.
+
+## T04 — Controlled feature experiments
+
+- Same 2,511 training rows and exact T02 saved five group-aware folds (seed 42); holdout records skipped during CSV loading.
+- A: identical KNN(k=5) and T01 imputation/encoding; numerical StandardScaler is the sole difference.
+- B: identical scaled KNN; SelectKBest(f_classif, k=6) added inside pipeline after preprocessing, as clarified: six transformed columns, not six original variables. Shared scaled baseline reused.
+- Churn positive; default predictions; zero_division=0; unweighted fold mean and sample SD (ddof=1). No tuning or final selection.
+
+| Configuration | accuracy | precision | recall | f1 | roc_auc |
+| --- | --- | --- | --- | --- | --- |
+| unscaled_10 | 0.8324 ± 0.0123 | 0.4391 ± 0.0682 | 0.3031 ± 0.0964 | 0.3555 ± 0.0874 | 0.7807 ± 0.0316 |
+| scaled_10 | 0.9395 ± 0.0168 | 0.8309 ± 0.0854 | 0.7779 ± 0.0380 | 0.8018 ± 0.0484 | 0.9585 ± 0.0115 |
+| scaled_selected6 | 0.9068 ± 0.0146 | 0.7093 ± 0.0620 | 0.6934 ± 0.0702 | 0.6987 ± 0.0461 | 0.9289 ± 0.0201 |
+
+A_scaling: scaled_10 minus unscaled_10 mean changes: accuracy +0.107115, precision +0.391769, recall +0.474808, f1 +0.446291, roc_auc +0.177756.
+B_selection: scaled_selected6 minus scaled_10 mean changes: accuracy -0.032659, precision -0.121622, recall -0.084487, f1 -0.103075, roc_auc -0.029554.
+Observed A_scaling: higher mean scores ['accuracy', 'precision', 'recall', 'f1', 'roc_auc']; lower mean scores [].
+Observed B_selection: higher mean scores []; lower mean scores ['accuracy', 'precision', 'recall', 'f1', 'roc_auc'].
+Selected six transformed columns correspond to [5, 5, 5, 5, 5] original-variable counts by fold. Both Complains indicators are retained here; they encode redundant information.
+Possible explanation for A: large numerical ranges can dominate Euclidean distances in unscaled data; standardization changes their influence. Improvement is observed here, not guaranteed generally.
+Possible explanation for B: ANOVA prioritizes individual class-mean separation and may discard complementary distance information or keep redundant indicators. These are hypotheses, not causal findings.
+Captured fit warnings: 0; see results/t04_fit_warnings.json. All 15 fold fits completed successfully.
+
+Selected transformed columns by fold:
+- Fold 1: ['numeric__Seconds of Use', 'numeric__Frequency of use', 'numeric__Frequency of SMS', 'numeric__Distinct Called Numbers', 'categorical__Complains_0', 'categorical__Complains_1']; original variables: ['Complains', 'Distinct Called Numbers', 'Frequency of SMS', 'Frequency of use', 'Seconds of Use'].
+- Fold 2: ['numeric__Seconds of Use', 'numeric__Frequency of use', 'numeric__Frequency of SMS', 'numeric__Distinct Called Numbers', 'categorical__Complains_0', 'categorical__Complains_1']; original variables: ['Complains', 'Distinct Called Numbers', 'Frequency of SMS', 'Frequency of use', 'Seconds of Use'].
+- Fold 3: ['numeric__Seconds of Use', 'numeric__Frequency of use', 'numeric__Frequency of SMS', 'numeric__Distinct Called Numbers', 'categorical__Complains_0', 'categorical__Complains_1']; original variables: ['Complains', 'Distinct Called Numbers', 'Frequency of SMS', 'Frequency of use', 'Seconds of Use'].
+- Fold 4: ['numeric__Seconds of Use', 'numeric__Frequency of use', 'numeric__Frequency of SMS', 'numeric__Distinct Called Numbers', 'categorical__Complains_0', 'categorical__Complains_1']; original variables: ['Complains', 'Distinct Called Numbers', 'Frequency of SMS', 'Frequency of use', 'Seconds of Use'].
+- Fold 5: ['numeric__Seconds of Use', 'numeric__Frequency of use', 'numeric__Frequency of SMS', 'numeric__Distinct Called Numbers', 'categorical__Complains_0', 'categorical__Complains_1']; original variables: ['Complains', 'Distinct Called Numbers', 'Frequency of SMS', 'Frequency of use', 'Seconds of Use'].
+
+Transformed-column selection frequency:
+- numeric__Call  Failure: 0/5 (original: Call  Failure).
+- numeric__Subscription  Length: 0/5 (original: Subscription  Length).
+- numeric__Charge  Amount: 0/5 (original: Charge  Amount).
+- numeric__Seconds of Use: 5/5 (original: Seconds of Use).
+- numeric__Frequency of use: 5/5 (original: Frequency of use).
+- numeric__Frequency of SMS: 5/5 (original: Frequency of SMS).
+- numeric__Distinct Called Numbers: 5/5 (original: Distinct Called Numbers).
+- numeric__Age: 0/5 (original: Age).
+- categorical__Complains_0: 5/5 (original: Complains).
+- categorical__Complains_1: 5/5 (original: Complains).
+- categorical__Tariff Plan_1: 0/5 (original: Tariff Plan).
+- categorical__Tariff Plan_2: 0/5 (original: Tariff Plan).
+
+- Results: results/t04_* CSV/JSON artifacts and three plots; exact configurations, scores, predictions, ANOVA scores, transformed/original frequencies and paired differences retained.
+- Verification passed: full notebook, identical folds and hyperparameters, fold-local fitted imputer/encoder/scaler and selection scores/support, six-column named support, all metrics recomputed from saved predictions, paired differences and frequencies verified, T02 scaled predictions reproduced, no holdout records loaded or evaluated.
+- Limitations: six columns may represent fewer original variables; redundant indicators, univariate ranking, correlated folds, KNN boundary ties, unknown customer identity and operational timestamps. No final feature/model/threshold choice. Suad's T05–T08 tasks remain unimplemented.
+- Environment: {'python': '3.14.11', 'numpy': '2.5.5', 'pandas': '3.1.2', 'sklearn': '1.10.0'}.

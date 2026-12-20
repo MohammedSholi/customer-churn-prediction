@@ -1,0 +1,41 @@
+{
+  "folds_source": "results/t02_cv_folds.json",
+  "n_splits": 5,
+  "random_seed": 42,
+  "source_dataset_sha256": "c641f37d23beded41b004fec0976c66a9410616b7cf319011fb5fcd7edcf7b87",
+  "training_rows": 2511,
+  "original_inputs": [
+    "Call  Failure",
+    "Complains",
+    "Subscription  Length",
+    "Charge  Amount",
+    "Seconds of Use",
+    "Frequency of use",
+    "Frequency of SMS",
+    "Distinct Called Numbers",
+    "Tariff Plan",
+    "Age"
+  ],
+  "selection": "SelectKBest(f_classif, k=6) after T01 scaled preprocessing; six transformed columns",
+  "knn_parameters": {
+    "algorithm": "auto",
+    "leaf_size": 30,
+    "metric": "minkowski",
+    "metric_params": null,
+    "n_jobs": null,
+    "n_neighbors": 5,
+    "p": 2,
+    "weights": "uniform"
+  },
+  "configurations": {
+    "unscaled_10": "T01 unscaled preprocessing + KNN",
+    "scaled_10": "T01 scaled preprocessing + KNN",
+    "scaled_selected6": "T01 scaled preprocessing + SelectKBest + KNN"
+  },
+  "environment": {
+    "python": "3.14.11",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0"
+  }
+}

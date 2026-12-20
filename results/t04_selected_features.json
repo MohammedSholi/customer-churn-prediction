@@ -1,0 +1,92 @@
+[
+  {
+    "fold": 1,
+    "transformed_features": [
+      "numeric__Seconds of Use",
+      "numeric__Frequency of use",
+      "numeric__Frequency of SMS",
+      "numeric__Distinct Called Numbers",
+      "categorical__Complains_0",
+      "categorical__Complains_1"
+    ],
+    "original_variables": [
+      "Complains",
+      "Distinct Called Numbers",
+      "Frequency of SMS",
+      "Frequency of use",
+      "Seconds of Use"
+    ]
+  },
+  {
+    "fold": 2,
+    "transformed_features": [
+      "numeric__Seconds of Use",
+      "numeric__Frequency of use",
+      "numeric__Frequency of SMS",
+      "numeric__Distinct Called Numbers",
+      "categorical__Complains_0",
+      "categorical__Complains_1"
+    ],
+    "original_variables": [
+      "Complains",
+      "Distinct Called Numbers",
+      "Frequency of SMS",
+      "Frequency of use",
+      "Seconds of Use"
+    ]
+  },
+  {
+    "fold": 3,
+    "transformed_features": [
+      "numeric__Seconds of Use",
+      "numeric__Frequency of use",
+      "numeric__Frequency of SMS",
+      "numeric__Distinct Called Numbers",
+      "categorical__Complains_0",
+      "categorical__Complains_1"
+    ],
+    "original_variables": [
+      "Complains",
+      "Distinct Called Numbers",
+      "Frequency of SMS",
+      "Frequency of use",
+      "Seconds of Use"
+    ]
+  },
+  {
+    "fold": 4,
+    "transformed_features": [
+      "numeric__Seconds of Use",
+      "numeric__Frequency of use",
+      "numeric__Frequency of SMS",
+      "numeric__Distinct Called Numbers",
+      "categorical__Complains_0",
+      "categorical__Complains_1"
+    ],
+    "original_variables": [
+      "Complains",
+      "Distinct Called Numbers",
+      "Frequency of SMS",
+      "Frequency of use",
+      "Seconds of Use"
+    ]
+  },
+  {
+    "fold": 5,
+    "transformed_features": [
+      "numeric__Seconds of Use",
+      "numeric__Frequency of use",
+      "numeric__Frequency of SMS",
+      "numeric__Distinct Called Numbers",
+      "categorical__Complains_0",
+      "categorical__Complains_1"
+    ],
+    "original_variables": [
+      "Complains",
+      "Distinct Called Numbers",
+      "Frequency of SMS",
+      "Frequency of use",
+      "Seconds of Use"
+    ]
+  }
+]
