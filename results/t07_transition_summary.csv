@@ -1,0 +1,12 @@
+scenario,clean_correct_to_perturbed_incorrect,clean_incorrect_to_perturbed_correct,net_new_errors,clean_fp,perturbed_fp,delta_fp,clean_fn,perturbed_fn,delta_fn
+Missing 5%,11,4,7,26,33,7,8,8,0
+Missing 10%,34,11,23,26,46,20,8,11,3
+Missing 20%,64,9,55,26,66,40,8,23,15
+Missing 30%,79,16,63,26,72,46,8,25,17
+Gaussian noise 5%,9,5,4,26,29,3,8,9,1
+Gaussian noise 10%,11,4,7,26,32,6,8,9,1
+Gaussian noise 20%,23,8,15,26,38,12,8,11,3
+Usage shift -10%,11,5,6,26,29,3,8,11,3
+Usage shift +10%,6,6,0,26,25,-1,8,9,1
+Usage shift -20%,19,8,11,26,31,5,8,14,6
+Usage shift +20%,21,9,12,26,34,8,8,12,4
