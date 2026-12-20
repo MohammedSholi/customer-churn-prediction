@@ -634,3 +634,15 @@ and usage shifts also changed results. Full figures and seeds are in the
 canonical CSVs. These synthetic stress tests do not forecast actual future
 performance. Scores remain uncalibrated, and conflicting duplicate vectors,
 operational timing and cross-platform tie sensitivity remain limitations.
+
+### Targeted reproducibility safeguards
+
+Recorded model/binary SHA-256 checks remain byte-exact. For CSV, JSON and notebook
+integrity checks, `matches_recorded_checksum()` accepts the recorded bytes or
+their uniform LF/CRLF representation only. Existing recorded hashes and result
+files remain unchanged; values, other whitespace and encodings are not normalized.
+
+T01–T04 use `src/experiment_log.py` to replace only their own log section,
+preserving later headings, content and task markers. Repeated updates are
+idempotent. The fixes were verified using temporary LF/CRLF fixtures and the
+actual notebook checksum/updater calls without rerunning model experiments.

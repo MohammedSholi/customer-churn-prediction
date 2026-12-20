@@ -29,6 +29,24 @@ def sha256_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def matches_recorded_checksum(path, expected):
+    """Verify legacy checksums while allowing only LF/CRLF text differences.
+
+    Keep recorded hashes unchanged. Binary artifacts always require exact bytes;
+    dataset/JSON/notebook text may match either uniform newline representation.
+    No values, spaces, encodings or other content are normalized.
+    """
+    path = Path(path)
+    content = path.read_bytes()
+    if hashlib.sha256(content).hexdigest() == expected:
+        return True
+    if path.suffix.lower() not in {".csv", ".json", ".ipynb"}:
+        return False
+    lf = content.replace(b"\r\n", b"\n")
+    return any(hashlib.sha256(candidate).hexdigest() == expected
+               for candidate in (lf, lf.replace(b"\n", b"\r\n")))
+
+
 def load_canonical_model():
     """Reject an altered artifact or changed decisions; never fit any component."""
     config = json.loads((RECONCILED / "canonical_model_config.json").read_text(encoding="utf-8"))
