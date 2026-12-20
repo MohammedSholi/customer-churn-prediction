@@ -222,3 +222,68 @@ The default threshold produces higher accuracy, precision, and F1-score. The low
 ### Artifacts
 
 T06 outputs use the `t06_` prefix in the `results/` directory, including holdout comparisons, threshold search, validation and holdout plots, fold scores, configuration, verification, and the final fitted pipeline.
+
+<!-- T07-SECTION-START -->
+## T07 — Robustness Experiments and Failure Analysis
+
+- Evaluated the unchanged, fitted T06 KNN pipeline (`n_neighbors=3`, `weights=distance`) at the frozen threshold `0.23`. No model, preprocessing, or threshold fitting/tuning was performed.
+- Reused the T01 fixed 639-row holdout (536 retained, 103 churned); labels were unchanged. The clean reference exactly matched the saved T06 holdout metrics.
+- Error-cost assumptions remained FP=1, FN=5; these are hypothetical relative units.
+- Experiment A: randomly missing 5%, 10%, 20%, and 30% of input cells, with a fresh holdout copy per scenario.
+- Experiment B: Gaussian noise at 5%, 10%, and 20% of training-only sample SD on Call  Failure, Seconds of Use, Frequency of use, Frequency of SMS, Distinct Called Numbers. Values were clipped to training-observed ranges and rounded to integers.
+- Experiment C: synthetic -10%, +10%, -20%, and +20% shifts on the same usage/count variables, clipped to training-observed ranges and rounded to integers. Categorical features and labels were unchanged.
+- Seeds: base seed 42; missingness seeds 43–46; noise seeds 52–54; shift seeds 62–65.
+- Every scenario reports accuracy, precision, recall, F1, ROC-AUC, confusion counts, and total error cost. Deltas are absolute changes from the clean reference.
+
+### Results
+
+| scenario | level | accuracy | precision | recall | f1 | roc_auc | total_error_cost | delta_f1 | delta_total_error_cost |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Clean | 0.0000 | 0.9468 | 0.7851 | 0.9223 | 0.8482 | 0.9537 | 66 | 0.0000 | 0 |
+| Missingness | 0.0500 | 0.9358 | 0.7422 | 0.9223 | 0.8225 | 0.9500 | 73 | -0.0257 | 7 |
+| Missingness | 0.1000 | 0.9108 | 0.6667 | 0.8932 | 0.7635 | 0.9280 | 101 | -0.0847 | 35 |
+| Missingness | 0.2000 | 0.8607 | 0.5479 | 0.7767 | 0.6426 | 0.8529 | 181 | -0.2056 | 115 |
+| Missingness | 0.3000 | 0.8482 | 0.5200 | 0.7573 | 0.6166 | 0.8352 | 197 | -0.2316 | 131 |
+| GaussianNoise | 0.0500 | 0.9405 | 0.7642 | 0.9126 | 0.8319 | 0.9479 | 74 | -0.0164 | 8 |
+| GaussianNoise | 0.1000 | 0.9358 | 0.7460 | 0.9126 | 0.8210 | 0.9466 | 77 | -0.0273 | 11 |
+| GaussianNoise | 0.2000 | 0.9233 | 0.7077 | 0.8932 | 0.7897 | 0.9312 | 93 | -0.0585 | 27 |
+| DistributionShift | 0.9000 | 0.9374 | 0.7603 | 0.8932 | 0.8214 | 0.9373 | 84 | -0.0268 | 18 |
+| DistributionShift | 1.1000 | 0.9468 | 0.7899 | 0.9126 | 0.8468 | 0.9470 | 70 | -0.0014 | 4 |
+| DistributionShift | 0.8000 | 0.9296 | 0.7417 | 0.8641 | 0.7982 | 0.9155 | 101 | -0.0500 | 35 |
+| DistributionShift | 1.2000 | 0.9280 | 0.7280 | 0.8835 | 0.7982 | 0.9274 | 94 | -0.0500 | 28 |
+
+### Prediction transitions
+
+| scenario | clean_correct_to_perturbed_incorrect | clean_incorrect_to_perturbed_correct | delta_fp | delta_fn |
+| --- | --- | --- | --- | --- |
+| Missing 5% | 11 | 4 | 7 | 0 |
+| Missing 10% | 34 | 11 | 20 | 3 |
+| Missing 20% | 64 | 9 | 40 | 15 |
+| Missing 30% | 79 | 16 | 46 | 17 |
+| Gaussian noise 5% | 9 | 5 | 3 | 1 |
+| Gaussian noise 10% | 11 | 4 | 6 | 1 |
+| Gaussian noise 20% | 23 | 8 | 12 | 3 |
+| Usage shift -10% | 11 | 5 | 3 | 3 |
+| Usage shift +10% | 6 | 6 | -1 | 1 |
+| Usage shift -20% | 19 | 8 | 5 | 6 |
+| Usage shift +20% | 21 | 9 | 8 | 4 |
+
+### Failure analysis and limitations
+
+- Most damaging by F1: **Missingness** (ΔF1 -0.2316).
+- Least damaging by F1: **DistributionShift** (ΔF1 -0.0014).
+- Most damaging by error cost: **Missingness** (Δ cost +131).
+- Least damaging by error cost: **DistributionShift** (Δ cost +4).
+- Prediction-transition counts identify holdout cases that changed from correct to incorrect and vice versa. Representative rows are saved with original dataset row positions; no customer identifier is available.
+- Observed metric changes do not establish causal explanations. Potential reasons such as missing usage information or altered distance relationships are hypotheses only.
+- Synthetic shifts are controlled stress tests, not evidence that an actual future customer population will shift in the same way. The fixed holdout and uncalibrated KNN scores limit generalization.
+- Verification confirmed unchanged source CSV, fixed split, model artifact, fitted pipeline, holdout labels, and threshold; no preprocessing refit or model retraining occurred.
+
+### Artifacts
+
+- `results/t07_robustness_metrics.csv`
+- `results/t07_transition_summary.csv`
+- `results/t07_transition_examples.csv`
+- `results/t07_failure_analysis.json`
+- `results/t07_verification.json`
+<!-- T07-SECTION-END -->

@@ -1,0 +1,23 @@
+{
+  "most_damaging_by_f1": {
+    "scenario": "Missingness",
+    "delta_f1": -0.2316134952004517,
+    "delta_error_cost": 131
+  },
+  "least_damaging_by_f1": {
+    "scenario": "DistributionShift",
+    "delta_f1": -0.0013674388674388416,
+    "delta_error_cost": 4
+  },
+  "most_damaging_by_cost": {
+    "scenario": "Missingness",
+    "delta_error_cost": 131,
+    "delta_f1": -0.2316134952004517
+  },
+  "least_damaging_by_cost": {
+    "scenario": "DistributionShift",
+    "delta_error_cost": 4,
+    "delta_f1": -0.0013674388674388416
+  },
+  "interpretation_note": "Observed metric and prediction changes are descriptive. Potential mechanisms are hypotheses, not causal conclusions. Error costs are illustrative relative units, not measured retention economics."
+}
