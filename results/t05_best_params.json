@@ -1,0 +1,27 @@
+{
+  "task": "T05",
+  "optimization_metric": "positive-class F1",
+  "cv_folds": "results/t02_cv_folds.json",
+  "best_params": {
+    "KNN": {
+      "n_neighbors": 3,
+      "weights": "distance"
+    },
+    "GaussianNB": {
+      "var_smoothing": 1e-09
+    },
+    "DecisionTree": {
+      "max_depth": 20,
+      "min_samples_leaf": 1
+    },
+    "RandomForest": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 100
+    },
+    "LogisticRegression": {
+      "C": 100
+    }
+  },
+  "sklearn_version": "1.10.0"
+}

@@ -248,3 +248,47 @@ fold-local fitted state, selected names and T02 scaled baseline reproduction.
 `docs/experiment_log.md` records results, worse configurations and limitations.
 Existing APIs, data, splits and T01–T03 result artifacts are preserved. Holdout
 records remain untouched; no final technical report is created.
+
+<!-- T05-SECTION-START -->
+## T05 — Hyperparameter tuning
+
+- Five existing classifiers were tuned with GridSearchCV, using positive-class F1 and the five saved T02 group-aware folds.
+- All searches used complete pipelines, so imputation, encoding and scaling were fitted inside each training fold.
+- Only the 2,511 T01 training records and ten retained inputs were used. Holdout records were skipped during CSV loading.
+- The DummyClassifier was retained as the T02 baseline and was not tuned.
+- The saved T02 F1 is shown as a historical reference. T05 does not require exact prediction-level equality with T02; same-run untuned results are the primary paired comparison.
+
+### Best parameters
+
+- **KNN:** `{'n_neighbors': 3, 'weights': 'distance'}`
+- **GaussianNB:** `{'var_smoothing': 1e-09}`
+- **DecisionTree:** `{'max_depth': 20, 'min_samples_leaf': 1}`
+- **RandomForest:** `{'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 100}`
+- **LogisticRegression:** `{'C': 100}`
+
+### Untuned and tuned validation F1
+
+| Model | Untuned F1 | Tuned F1 | Change | T02 historical F1 |
+|---|---:|---:|---:|---:|
+| KNN | 0.8007 ± 0.0494 | 0.8196 ± 0.0567 | 0.0189 | 0.8018 |
+| GaussianNB | 0.5292 ± 0.0165 | 0.5292 ± 0.0165 | 0.0000 | 0.5292 |
+| DecisionTree | 0.7862 ± 0.0669 | 0.7862 ± 0.0669 | 0.0000 | 0.7862 |
+| RandomForest | 0.8116 ± 0.0818 | 0.8116 ± 0.0818 | 0.0000 | 0.8120 |
+| LogisticRegression | 0.5793 ± 0.0580 | 0.5814 ± 0.0527 | 0.0022 | 0.5793 |
+
+### Decision Tree complexity
+
+- Lowest mean validation F1 occurred at max_depth=1 (0.5500).
+- Highest mean validation F1 occurred at max_depth=15 (0.7874).
+- Largest mean training-validation gap occurred at max_depth=20 (0.1804).
+- Underfitting/overfitting interpretations should be based on both curves and the gap, not depth alone.
+
+### Limitations
+
+- The same folds are used to choose hyperparameters and report their validation scores, so tuned CV performance may be optimistic.
+- Fold scores are not an independent estimate of final generalization.
+- T05 does not select a production model, optimize a threshold or evaluate the holdout.
+- LogisticRegression's requested C grid is retained; Scikit-learn 1.10 may emit a deprecation warning for C.
+
+T05 outputs are saved under `results/t05_*`. T06 can reconstruct unfitted tuned pipelines from `results/t05_best_params.json` using `build_tuned_pipelines()`.
+<!-- T05-SECTION-END -->
