@@ -18,3 +18,34 @@
 - Environment: Python 3.14.11, pandas 3.1.2, numpy 2.5.5, scikit-learn 1.10.0.
 - Data documentation discrepancy: Charge Amount includes 10 despite official endpoints 0–9; retained unchanged. Age has few representative values; units/bin definitions remain undocumented.
 - Limitations: no customer IDs, unverified operational timestamps, undocumented Age units and Customer Value formula, unknown real financial costs. No models trained.
+
+## T02 — Classification models
+
+- Reused T01's 2,511 training rows, 10 inputs and unchanged holdout. No holdout fitting, prediction or evaluation.
+- Five-fold StratifiedGroupKFold, shuffle=True, random_state=42; shared materialized folds, identical-input groups kept together.
+- Local/global row indices and training group IDs saved in results/t02_cv_folds.json.
+- Six untuned pipelines: majority Dummy, KNN (k=5), GaussianNB, unrestricted DecisionTree, RandomForest (100 trees), LogisticRegression (alpha=1, l1_ratio=0, solver=auto, max_iter=1000). Seed 42 where applicable.
+- T01 imputation and one-hot encoding for all; numerical StandardScaler for KNN and LogisticRegression. Every fit occurs inside a fold.
+- Positive class 1; default predict rules; probability-based ROC-AUC; zero_division=0; unweighted mean ± sample SD (ddof=1).
+- Environment: Python 3.14.11, sklearn 1.10.0, pandas 3.1.2, numpy 2.5.5.
+
+| Model | accuracy | precision | recall | f1 | roc_auc |
+| --- | --- | --- | --- | --- | --- |
+| Dummy | 0.8439 ± 0.0011 | 0.0000 ± 0.0000 | 0.0000 ± 0.0000 | 0.0000 ± 0.0000 | 0.5000 ± 0.0000 |
+| KNN | 0.9395 ± 0.0168 | 0.8309 ± 0.0854 | 0.7779 ± 0.0380 | 0.8018 ± 0.0484 | 0.9585 ± 0.0115 |
+| GaussianNB | 0.7475 ± 0.0159 | 0.3736 ± 0.0141 | 0.9082 ± 0.0428 | 0.5292 ± 0.0165 | 0.8871 ± 0.0201 |
+| DecisionTree | 0.9327 ± 0.0207 | 0.7821 ± 0.0766 | 0.7937 ± 0.0806 | 0.7862 ± 0.0669 | 0.8909 ± 0.0348 |
+| RandomForest | 0.9442 ± 0.0245 | 0.8651 ± 0.1074 | 0.7676 ± 0.0718 | 0.8120 ± 0.0803 | 0.9773 ± 0.0130 |
+| LogisticRegression | 0.9016 ± 0.0115 | 0.8735 ± 0.0818 | 0.4360 ± 0.0560 | 0.5793 ± 0.0580 | 0.9228 ± 0.0193 |
+
+Dummy accuracy is 0.8439, yet churn recall and F1 are 0.0000 and 0.0000; ROC-AUC is 0.5000. The majority-class baseline shows why accuracy alone is misleading.
+KNN: precision 0.8309, recall 0.7779, F1 0.8018, ROC-AUC 0.9585. Precision and recall describe different retention tradeoffs; no final choice is made.
+GaussianNB: precision 0.3736, recall 0.9082, F1 0.5292, ROC-AUC 0.8871. Precision and recall describe different retention tradeoffs; no final choice is made.
+DecisionTree: precision 0.7821, recall 0.7937, F1 0.7862, ROC-AUC 0.8909. Precision and recall describe different retention tradeoffs; no final choice is made.
+RandomForest: precision 0.8651, recall 0.7676, F1 0.8120, ROC-AUC 0.9773. Precision and recall describe different retention tradeoffs; no final choice is made.
+LogisticRegression: precision 0.8735, recall 0.4360, F1 0.5793, ROC-AUC 0.9228. Precision and recall describe different retention tradeoffs; no final choice is made.
+GaussianNB detects many churners but its low precision implies many false alarms. Logistic regression has high precision but misses more than half of churners at its default prediction rule. KNN and the tree-based models show more balanced precision and recall on these folds. These observed tradeoffs do not establish a final model or threshold.
+Fit warnings captured: 0. All six estimators completed all folds without fit warnings; no failed experiments occurred.
+
+- Verification passed: 30 fold fits, reproducible and identical folds, group separation, fold-local imputation/encoding/scaling statistics, saved prediction-to-metric agreement, unchanged unfitted pipeline templates, no holdout predictions.
+- Limitations: untuned defaults, approximate stratification under group constraints, correlated folds, unknown customer IDs and operational timestamps. GaussianNB assumptions may be unsuitable for encoded/count inputs. No final model or threshold selected; no tasks beyond T02 implemented.

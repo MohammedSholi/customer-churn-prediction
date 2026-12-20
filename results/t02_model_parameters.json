@@ -1,0 +1,81 @@
+{
+  "sklearn_version": "1.10.0",
+  "classifier_parameters": {
+    "Dummy": {
+      "constant": null,
+      "random_state": 42,
+      "strategy": "most_frequent"
+    },
+    "KNN": {
+      "algorithm": "auto",
+      "leaf_size": 30,
+      "metric": "minkowski",
+      "metric_params": null,
+      "n_jobs": null,
+      "n_neighbors": 5,
+      "p": 2,
+      "weights": "uniform"
+    },
+    "GaussianNB": {
+      "priors": null,
+      "var_smoothing": 1e-09
+    },
+    "DecisionTree": {
+      "categorical_features": null,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    },
+    "RandomForest": {
+      "bootstrap": true,
+      "categorical_features": null,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": null,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "LogisticRegression": {
+      "C": "deprecated",
+      "alpha": 1.0,
+      "class_weight": null,
+      "dual": "deprecated",
+      "fit_intercept": true,
+      "intercept_scaling": "deprecated",
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "random_state": 42,
+      "solver": "auto",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "scaled_models": [
+    "KNN",
+    "LogisticRegression"
+  ]
+}

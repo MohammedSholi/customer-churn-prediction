@@ -87,3 +87,36 @@ NotebookClient(notebook, timeout=180, resources={
 }).execute()
 nbformat.write(notebook, path)
 ```
+
+## Reproduce T02
+
+Open `notebooks/02_classification_models.ipynb` with the same virtual environment
+and choose **Run All**, from the repository root or `notebooks/`. T02 uses the
+saved T01 CSV and fixed split without downloading or changing them. Existing
+dependencies are sufficient.
+
+`src/models.py` supplies fresh pipelines for the most-frequent Dummy baseline,
+KNN, GaussianNB, Decision Tree, Random Forest and Logistic Regression, plus
+reusable evaluation and summary functions. KNN and Logistic Regression use
+T01's scaled preprocessing; the others use its unscaled configuration.
+
+All comparisons use the same five shuffled StratifiedGroupKFold splits (seed
+42) exclusively within T01's 2,511 training rows. Identical selected feature
+vectors remain grouped. `results/t02_cv_folds.json` saves local positions,
+original dataset rows and shared training-local group IDs for subsequent tasks.
+Reuse those saved folds rather than generating new ones for comparisons.
+
+Outputs in `results/` include `t02_fold_scores.csv`, `t02_model_comparison.csv`,
+`t02_model_comparison.png`, `t02_validation_predictions.csv`,
+`t02_model_parameters.json` and `t02_fit_warnings.json`. The notebook verifies
+fold separation, fold-local preprocessing and metrics recomputed from the saved
+predictions. Accuracy, precision, recall, F1 and probability-based ROC-AUC are
+reported as unweighted fold means and sample standard deviations (ddof=1),
+with churn (1) positive and undefined positive precision/F1 assigned zero.
+
+See `docs/experiment_log.md` for actual results and limitations. The baseline's
+high accuracy with zero churn recall illustrates the class-imbalance issue.
+No hyperparameters or thresholds are searched, no final model is selected,
+and the 639-row holdout is never fitted, predicted or evaluated. The existing
+T01 loader performs only its saved-split integrity checks before training rows
+are isolated. T01 source files and holdout definition remain unchanged.
