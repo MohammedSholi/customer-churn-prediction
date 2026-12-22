@@ -24,12 +24,45 @@ Iranian Churn Dataset — UCI Machine Learning Repository.
 
 ## Installation
 
-Create a virtual environment and install the dependencies:
+Use Python 3.14.11, the recorded canonical execution version. From the
+repository root, create and activate a virtual environment before installing
+the pinned dependencies.
+
+Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+macOS/Linux:
 
 ```bash
 python -m venv .venv
-pip install -r requirements.txt
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+Launch the application from the same activated environment:
+
+```bash
+python -m streamlit run app/app.py
+```
+
+The committed model and configuration are loaded directly; no training or
+notebook execution is required to launch the app. See the canonical environment
+and native-build portability limitations below.
+
+## Final academic submission
+
+- [Final technical report (PDF)](docs/ML_Technical_Report.pdf): 10 pages,
+  including individual contributions (section 9.2) and AI-assistance disclosure
+  (References and disclosure, page 10).
+- [Experiment log](docs/experiment_log.md): completed tasks, actual results,
+  unsuccessful configurations, warnings and reconciliation limitations.
+- Use `results/reconciled/` for canonical T06-T08 evaluation and robustness
+  findings; historical artifacts remain available separately for transparency.
 
 ## Project Structure
 
